@@ -2,9 +2,6 @@
 
 <<<<<<< HEAD
 **Live Web Portal:** https://pranvaidya.com/web/
-=======
-**Live Web Portal:** https://pranvaidya.com/web/
->>>>>>> a2556ff4461e49ee97e614c8625156d9d2524c76
 **Main Website:** https://pranvaidya.com/
 
 ## 🌟 Overview

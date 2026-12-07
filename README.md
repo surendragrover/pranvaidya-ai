@@ -1,7 +1,11 @@
 # 🌿 PranVaidya AI — Global Multi-Tradition Holistic Vaidya Platform
 
-**Live Web Portal:** https://pranvaidya.com  
-**Main Website:** [https://pranvaidya.com](https://pranvaidya.com)
+<<<<<<< HEAD
+**Live Web Portal:** https://pranvaidya.com/web/
+=======
+**Live Web Portal:** https://pranvaidya.com/web/
+>>>>>>> a2556ff4461e49ee97e614c8625156d9d2524c76
+**Main Website:** https://pranvaidya.com/
 
 ## 🌟 Overview
 **PranVaidya AI** is a multilingual, multi-tradition artificial intelligence platform uniting **Classical Ayurveda**, **Traditional Chinese Medicine (TCM)**, **Unani Tibb**, and **Traditional Home Remedies** across **10 global languages**.

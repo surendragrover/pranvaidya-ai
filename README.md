@@ -1,6 +1,6 @@
 # 🌿 PranVaidya AI — Global Multi-Tradition Holistic Vaidya Platform
 
-**Live Web Portal:** [https://pranvaidya.com](https://pranvaidya.com/app)  
+**Live Web Portal:** [https://pranvaidya.com](https://pranvaidya.com/web)  
 **Main Website:** [https://pranvaidya.com](https://pranvaidya.com)
 
 ## 🌟 Overview

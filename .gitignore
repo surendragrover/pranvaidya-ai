@@ -1,0 +1,11 @@
+.env
+*.env
+*token*
+*secret*
+__pycache__/
+*.pyc
+venv/
+*.gguf
+*.safetensors
+*.bin
+*.log

@@ -1,0 +1,9 @@
+torch
+transformers
+accelerate
+bitsandbytes
+huggingface_hub
+fastapi[standard]
+pydantic
+modal
+requests

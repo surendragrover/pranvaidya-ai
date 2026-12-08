@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PranVaidya AI - Ayurveda, Unani, TCM and home remedies in 10 languages.">
+  <meta name="theme-color" content="#0B5E3C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="PranVaidya">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>PranVaidya AI</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html,body{margin:0;height:100%;background:#F8F7EE}
+    #pv-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 50% 40%,#FFFFFF 0%,#F8F7EE 45%,#E3EEDB 100%);font-family:system-ui,Segoe UI,Roboto,sans-serif;z-index:2147483647;transition:opacity .5s}
+    #pv-loading img{width:min(300px,70vw);height:auto}
+    #pv-loading h1{color:#0B4F4A;margin:22px 0 4px;font-size:30px;font-weight:800}
+    #pv-loading p{color:#B8892E;margin:18px 0 0;letter-spacing:1.5px;font-weight:600;font-size:13px}
+    #pv-bar{width:140px;height:4px;border-radius:4px;background:#E8E0CC;margin-top:26px;overflow:hidden}
+    #pv-bar div{width:40%;height:100%;background:#D4A437;border-radius:4px;animation:pv 1.2s ease-in-out infinite}
+    @keyframes pv{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+  </style>
+</head>
+<body>
+  <div id="pv-loading">
+    <img src="pv_logo.png" alt="PranVaidya">
+    <p>AI HOLISTIC VAIDYA</p>
+    <div id="pv-bar"><div></div></div>
+  </div>
+  <script>
+    (function () {
+      var done = false;
+      function hide() {
+        if (done) return; done = true;
+        var el = document.getElementById('pv-loading');
+        if (el) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; setTimeout(function () { el.remove(); }, 500); }
+      }
+      window.addEventListener('flutter-first-frame', hide);
+      // Fallback: once Flutter has put its view on the page, give it a moment to paint.
+      var mo = new MutationObserver(function () {
+        if (document.querySelector('flutter-view, flt-glass-pane')) { mo.disconnect(); setTimeout(hide, 1500); }
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      setTimeout(hide, 25000);
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

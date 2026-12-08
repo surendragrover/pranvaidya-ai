@@ -496,7 +496,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Text(
               tr('helloSub'),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 15.5, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7)),
+              style: TextStyle(fontSize: 15.5, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.9)),
             ),
             const SizedBox(height: 18),
             Wrap(
@@ -573,7 +573,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   data: txt,
                   selectable: true,
                   styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
-                    p: const TextStyle(fontSize: 15.5, height: 1.6),
+                    p: TextStyle(fontSize: 15.5, height: 1.6, color: dark ? const Color(0xFFF1F5EF) : const Color(0xFF111A14), fontWeight: FontWeight.w500),
+                    listBulletPadding: const EdgeInsets.only(right: 6),
+                    em: TextStyle(fontStyle: FontStyle.italic, color: dark ? const Color(0xFFF1F5EF) : const Color(0xFF111A14)),
+                    blockquote: TextStyle(fontSize: 15, height: 1.55, color: dark ? const Color(0xFFF1F5EF) : const Color(0xFF111A14)),
+                    tableBody: TextStyle(color: dark ? const Color(0xFFF1F5EF) : const Color(0xFF111A14)),
                     h1: const TextStyle(color: PV.emerald, fontWeight: FontWeight.w800, fontSize: 19),
                     h2: const TextStyle(color: PV.emerald, fontWeight: FontWeight.w800, fontSize: 17.5),
                     h3: const TextStyle(color: PV.emerald, fontWeight: FontWeight.w700, fontSize: 16),
@@ -631,6 +635,7 @@ class _HomeScreenState extends State<HomeScreen> {
               maxLines: 4,
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _send(),
+              style: TextStyle(fontSize: 15.5, color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFFF1F5EF) : const Color(0xFF111A14)),
               decoration: InputDecoration(
                 hintText: tr('hint'),
                 prefixIcon: const Icon(Icons.spa_rounded, color: PV.gold),

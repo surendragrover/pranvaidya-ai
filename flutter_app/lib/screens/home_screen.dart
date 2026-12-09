@@ -9,6 +9,9 @@ import '../l10n.dart';
 import '../main.dart';
 import '../services/vaidya_api.dart';
 import '../theme.dart';
+import '../services/auth_service.dart';
+import '../widgets/legal.dart';
+import 'auth_screen.dart';
 
 class Tradition {
   final String key, labelKey, emoji, hintText;
@@ -60,6 +63,11 @@ class _HomeScreenState extends State<HomeScreen> {
   String _prakriti = 'Unknown';
   bool _loading = false;
   List<Map<String, String>> _msgs = [];
+  String _uid = '', _uName = '', _uEmail = '', _uPhone = '';
+  bool _guest = true;
+
+  // Each signed-in user keeps their own case history on this device.
+  String get _histKey => _uid.isEmpty ? 'pv_chat_history' : 'pv_chat_history_$_uid';
 
   @override
   void initState() {
@@ -69,7 +77,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
-    final raw = p.getString('pv_chat_history');
+    _uid = p.getString('pv_user_uid') ?? '';
+    _uName = p.getString('pv_user_name') ?? '';
+    _uEmail = p.getString('pv_user_email') ?? '';
+    _uPhone = p.getString('pv_user_phone') ?? '';
+    _guest = p.getBool('pv_guest') ?? true;
+    final raw = p.getString(_histKey);
     setState(() {
       _tradition = p.getString('pv_tradition') ?? _tradition;
       _prakriti = p.getString('pv_prakriti') ?? _prakriti;
@@ -82,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _save() async {
     final p = await SharedPreferences.getInstance();
-    await p.setString('pv_chat_history', jsonEncode(_msgs));
+    await p.setString(_histKey, jsonEncode(_msgs));
     await p.setString('pv_tradition', _tradition);
     await p.setString('pv_prakriti', _prakriti);
   }
@@ -155,8 +168,73 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _clear() async {
     final p = await SharedPreferences.getInstance();
-    await p.remove('pv_chat_history');
+    await p.remove(_histKey);
     setState(() => _msgs.clear());
+  }
+
+  Future<void> _signOut() async {
+    await AuthService.signOut();
+    final p = await SharedPreferences.getInstance();
+    for (final k in ['pv_user_uid', 'pv_user_name', 'pv_user_email', 'pv_user_phone']) {
+      await p.remove(k);
+    }
+    if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 500),
+        pageBuilder: (_, __, ___) => const AuthScreen(),
+        transitionsBuilder: (_, a, __, c) => FadeTransition(opacity: a, child: c),
+      ),
+      (_) => false,
+    );
+  }
+
+  Widget _profileCard({bool light = false}) {
+    final signed = !_guest && _uid.isNotEmpty;
+    final title = signed ? (_uName.isNotEmpty ? _uName : (_uEmail.isNotEmpty ? _uEmail : (_uPhone.isNotEmpty ? _uPhone : tr('signedInUser')))) : tr('guestUser');
+    final sub = signed ? [if (_uName.isNotEmpty && _uEmail.isNotEmpty) _uEmail, if (_uPhone.isNotEmpty && _uPhone != title) _uPhone].join('  ·  ') : tr('guestNote');
+    final fg = light ? Colors.white : PV.ink;
+    final initial = title.isNotEmpty ? title.characters.first.toUpperCase() : '?';
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: light ? Colors.white.withOpacity(0.10) : PV.teal.withOpacity(0.06),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: PV.gold.withOpacity(light ? 0.55 : 0.45)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          CircleAvatar(
+            radius: 21,
+            backgroundColor: PV.gold,
+            child: signed
+                ? Text(initial, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18))
+                : const Icon(Icons.person_outline, color: Colors.white),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800, color: fg)),
+              if (sub.isNotEmpty)
+                Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12.5, height: 1.35, color: fg.withOpacity(0.85))),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 10),
+        Row(children: [
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: light ? PV.goldLight : PV.teal, padding: EdgeInsets.zero),
+            onPressed: _signOut,
+            icon: Icon(signed ? Icons.logout : Icons.login, size: 18),
+            label: Text(signed ? tr('signOut') : tr('signInBtn'), style: const TextStyle(fontWeight: FontWeight.w700)),
+          ),
+          const Spacer(),
+          LegalLinks(color: light ? Colors.white : PV.teal),
+        ]),
+      ]),
+    );
   }
 
   // ───────────────────────────── UI ─────────────────────────────
@@ -183,7 +261,9 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.all(22),
           children: [
             _brand(light: true),
-            const SizedBox(height: 26),
+            const SizedBox(height: 20),
+            _profileCard(light: true),
+            const SizedBox(height: 22),
             _sectionTitle(tr('tradition'), light: true),
             const SizedBox(height: 10),
             ...traditions.map((t) => _traditionTile(t)),
@@ -378,6 +458,10 @@ class _HomeScreenState extends State<HomeScreen> {
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(22, 0, 22, 24),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _sectionTitle(tr('profile')),
+                const SizedBox(height: 10),
+                _profileCard(),
+                const SizedBox(height: 20),
                 _sectionTitle(tr('tradition')),
                 const SizedBox(height: 10),
                 pills(traditions.map((t) => MapEntry(t.key, '${t.emoji} ${t.label}')).toList(), _tradition,

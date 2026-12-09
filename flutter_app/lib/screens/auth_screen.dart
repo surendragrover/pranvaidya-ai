@@ -8,6 +8,7 @@ import '../services/auth_service.dart';
 import '../services/desktop_google_stub.dart'
     if (dart.library.io) '../services/desktop_google_io.dart';
 import '../theme.dart';
+import '../widgets/legal.dart';
 import 'home_screen.dart';
 
 /// Sign up / sign in: Google or mobile number with OTP.
@@ -38,7 +39,13 @@ class _AuthScreenState extends State<AuthScreen> {
     final p = await SharedPreferences.getInstance();
     await p.setBool('pv_signed', true);
     await p.setBool('pv_guest', guest);
+    if (guest) {
+      for (final k in ['pv_user_uid', 'pv_user_name', 'pv_user_email', 'pv_user_phone']) {
+        await p.remove(k);
+      }
+    }
     if (desktopUser != null) {
+      await p.remove('pv_user_phone');
       await p.setString('pv_user_name', desktopUser['name'] ?? '');
       await p.setString('pv_user_email', desktopUser['email'] ?? '');
       await p.setString('pv_user_uid', desktopUser['uid'] ?? '');
@@ -48,6 +55,7 @@ class _AuthScreenState extends State<AuthScreen> {
       await p.setString('pv_user_name', u.displayName ?? '');
       await p.setString('pv_user_phone', u.phoneNumber ?? '');
       await p.setString('pv_user_email', u.email ?? '');
+      await p.setString('pv_user_uid', u.uid);
     }
     if (!mounted) return;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
@@ -318,7 +326,7 @@ class _AuthScreenState extends State<AuthScreen> {
               style: TextStyle(color: ink.withOpacity(0.75), fontWeight: FontWeight.w600)),
         ),
         const SizedBox(height: 4),
-        Text(tr('authNote'), textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, height: 1.4, color: ink.withOpacity(0.6))),
+        LegalNotice(color: ink),
       ]),
     );
   }

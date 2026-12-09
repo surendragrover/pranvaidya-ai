@@ -68,6 +68,7 @@ class _AuthScreenState extends State<AuthScreen> {
   void _fail(Object e) {
     var msg = tr('authError');
     if (e is FirebaseAuthException) {
+      msg = '${tr('authError')} (${e.code})';
       switch (e.code) {
         case 'invalid-phone-number':
           msg = tr('badPhone');

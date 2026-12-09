@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n.dart';
 import '../services/auth_service.dart';
+import '../services/desktop_google_stub.dart'
+    if (dart.library.io) '../services/desktop_google_io.dart';
 import '../theme.dart';
 import 'home_screen.dart';
 
@@ -32,11 +34,16 @@ class _AuthScreenState extends State<AuthScreen> {
 
   static const _codes = ['+91', '+1', '+44', '+971', '+966', '+92', '+880', '+977', '+94', '+86', '+61', '+65', '+49', '+33', '+34', '+55'];
 
-  Future<void> _done({bool guest = false}) async {
+  Future<void> _done({bool guest = false, Map<String, String>? desktopUser}) async {
     final p = await SharedPreferences.getInstance();
     await p.setBool('pv_signed', true);
     await p.setBool('pv_guest', guest);
-    final u = FirebaseAuth.instance.currentUser;
+    if (desktopUser != null) {
+      await p.setString('pv_user_name', desktopUser['name'] ?? '');
+      await p.setString('pv_user_email', desktopUser['email'] ?? '');
+      await p.setString('pv_user_uid', desktopUser['uid'] ?? '');
+    }
+    final u = AuthService.ready ? FirebaseAuth.instance.currentUser : null;
     if (!guest && u != null) {
       await p.setString('pv_user_name', u.displayName ?? '');
       await p.setString('pv_user_phone', u.phoneNumber ?? '');
@@ -80,6 +87,15 @@ class _AuthScreenState extends State<AuthScreen> {
 
   Future<void> _google() async {
     setState(() { _busy = true; _error = null; });
+    if (!AuthService.supported) {
+      try {
+        final u = await DesktopGoogle.signIn();
+        await _done(desktopUser: u);
+      } catch (e) {
+        _fail(e);
+      }
+      return;
+    }
     try {
       final provider = GoogleAuthProvider()..setCustomParameters({'prompt': 'select_account'});
       if (kIsWeb) {
@@ -190,9 +206,7 @@ class _AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 6),
         Text(tr('authSub'), textAlign: TextAlign.center, style: TextStyle(fontSize: 14.5, height: 1.45, color: ink.withOpacity(0.8))),
         const SizedBox(height: 22),
-        if (!supported)
-          Text(tr('authDesktop'), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, height: 1.5, color: ink))
-        else ...[
+        ...[
           OutlinedButton(
             onPressed: _busy ? null : _google,
             style: OutlinedButton.styleFrom(
@@ -207,6 +221,11 @@ class _AuthScreenState extends State<AuthScreen> {
               Text(tr('withGoogle'), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700, color: Color(0xFF1F1F1F))),
             ]),
           ),
+          if (!supported) ...[
+            const SizedBox(height: 14),
+            Text(tr('authDesktop'), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, height: 1.5, color: ink.withOpacity(0.75))),
+          ],
+          if (supported) ...[
           const SizedBox(height: 18),
           Row(children: [
             Expanded(child: Divider(color: PV.gold.withOpacity(0.5))),
@@ -286,6 +305,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       }),
               child: Text(tr('changeNumber'), style: const TextStyle(color: PV.teal, fontWeight: FontWeight.w600)),
             ),
+          ],
         ],
         if (_error != null) ...[
           const SizedBox(height: 10),
@@ -294,7 +314,7 @@ class _AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 8),
         TextButton(
           onPressed: _busy ? null : () => _done(guest: true),
-          child: Text(supported ? tr('skipSignIn') : tr('continue'),
+          child: Text(tr('skipSignIn'),
               style: TextStyle(color: ink.withOpacity(0.75), fontWeight: FontWeight.w600)),
         ),
         const SizedBox(height: 4),

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PranVaidya – Sign in</title>
+<link rel="icon" href="favicon.png">
+<style>
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(#F8F7EE,#EFF5E9);color:#111A14;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  .card{background:#fff;border:1px solid rgba(212,164,55,.45);border-radius:28px;box-shadow:0 10px 30px rgba(11,94,60,.12);padding:32px 28px;max-width:420px;width:90%;text-align:center}
+  img{height:72px}
+  h1{color:#0B5E3C;font-size:24px;margin:12px 0 6px}
+  p{font-size:15px;line-height:1.5;margin:6px 0 20px}
+  button{width:100%;height:52px;border-radius:14px;border:1px solid rgba(0,0,0,.15);background:#fff;font-size:16px;font-weight:700;color:#1F1F1F;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px}
+  button:hover{background:#f6f6f6}
+  .g{font-size:22px;font-weight:900;color:#4285F4}
+  #msg{min-height:22px;font-weight:600;margin-top:16px}
+  .err{color:#B3261E}.ok{color:#0B5E3C}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="pv_logo.png" alt="PranVaidya">
+  <h1>Sign in to PranVaidya</h1>
+  <p>Continue with your Google account. You will be sent back to the PranVaidya app.</p>
+  <button id="go"><span class="g">G</span> Continue with Google</button>
+  <div id="msg"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const port = q.get('port') || '';
+  const state = q.get('state') || '';
+  const msg = document.getElementById('msg');
+  const valid = /^[0-9]{2,5}$/.test(port) && /^[A-Za-z0-9._~-]{8,64}$/.test(state);
+  if (!valid) { msg.className = 'err'; msg.textContent = 'Please open this page from the PranVaidya app.'; document.getElementById('go').disabled = true; }
+  firebase.initializeApp({
+    apiKey: "AIzaSyDA7FKrdKPS4hTpZVGlNJuAjTcmGykWwXc",
+    authDomain: "pranvaidya-86e78.firebaseapp.com",
+    projectId: "pranvaidya-86e78",
+    appId: "1:379526029905:web:1a7d52c8b186a216044e70"
+  });
+  document.getElementById('go').onclick = async () => {
+    if (!valid) return;
+    msg.className = ''; msg.textContent = '';
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      const r = await firebase.auth().signInWithPopup(provider);
+      const gid = r.credential && r.credential.idToken;
+      if (!gid) throw new Error('no token');
+      msg.className = 'ok'; msg.textContent = 'Signed in. Returning to the app…';
+      const back = new URLSearchParams({ state: state, gid: gid });
+      location.replace('http://127.0.0.1:' + port + '/cb?' + back.toString());
+    } catch (e) {
+      if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
+      msg.className = 'err'; msg.textContent = 'Sign-in failed. Please try again.';
+      console.error(e);
+    }
+  };
+</script>
+</body>
+</html>

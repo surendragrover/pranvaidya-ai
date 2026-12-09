@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n.dart';
 import '../theme.dart';
 import 'auth_screen.dart';
-import 'home_screen.dart';
 
 class _Page {
   final String image, titleKey, bodyKey;

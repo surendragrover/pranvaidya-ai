@@ -29,7 +29,8 @@ class AuthService {
 
   static Future<bool> isSignedIn() async {
     final p = await SharedPreferences.getInstance();
-    if (p.getBool('pv_signed') == true) return true;
+    // Guests (skipped sign-in) see the sign-in screen again on next launch.
+    if (p.getBool('pv_signed') == true && p.getBool('pv_guest') != true) return true;
     return _ready && FirebaseAuth.instance.currentUser != null;
   }
 

@@ -36,6 +36,14 @@ String tr(String key) => (_t[appLang.value] ?? _t['English']!)[key] ?? _t['Engli
 
 const _t = <String, Map<String, String>>{
   'English': {
+    'authTitle': 'Create your account', 'authSub': 'Sign up to keep your consultations and profile safe.',
+    'withGoogle': 'Continue with Google', 'or': 'or', 'mobile': 'Mobile number',
+    'sendOtp': 'Send OTP', 'verifyOtp': 'Verify and continue', 'otpSentTo': 'OTP sent to', 'changeNumber': 'Change number',
+    'skipSignIn': 'Continue without signing in', 'continue': 'Continue',
+    'authDesktop': 'Google and mobile OTP sign-in are available in the Android app and on the web.',
+    'authNote': 'By continuing, you agree to the PranVaidya terms and privacy policy.',
+    'authError': 'Sign-in failed. Please try again.', 'badPhone': 'Please enter a valid mobile number.',
+    'badOtp': 'The OTP is incorrect or has expired.', 'tooMany': 'Too many attempts. Please try again later.',
     'tagline': 'AI Holistic Vaidya',
     'skip': 'Skip', 'next': 'Next', 'start': 'Get Started',
     'onb1T': 'From the Kitchen to the Cure',
@@ -60,6 +68,14 @@ const _t = <String, Map<String, String>>{
     't_home': 'Home Remedies', 'h_home': 'Kitchen remedies',
   },
   'Hindi': {
+    'authTitle': 'अपना खाता बनाएँ', 'authSub': 'अपने परामर्श और प्रोफ़ाइल सुरक्षित रखने के लिए साइन अप करें।',
+    'withGoogle': 'Google से जारी रखें', 'or': 'या', 'mobile': 'मोबाइल नंबर',
+    'sendOtp': 'OTP भेजें', 'verifyOtp': 'सत्यापित करें और आगे बढ़ें', 'otpSentTo': 'OTP भेजा गया:', 'changeNumber': 'नंबर बदलें',
+    'skipSignIn': 'बिना साइन इन के जारी रखें', 'continue': 'जारी रखें',
+    'authDesktop': 'Google और मोबाइल OTP से साइन इन Android ऐप और वेब पर उपलब्ध है।',
+    'authNote': 'जारी रखकर आप PranVaidya की शर्तों और गोपनीयता नीति से सहमत होते हैं।',
+    'authError': 'साइन इन नहीं हो सका। कृपया दोबारा कोशिश करें।', 'badPhone': 'कृपया सही मोबाइल नंबर डालें।',
+    'badOtp': 'OTP गलत है या उसकी समय-सीमा खत्म हो गई।', 'tooMany': 'बहुत अधिक प्रयास। कृपया कुछ देर बाद कोशिश करें।',
     'tagline': 'AI समग्र वैद्य',
     'skip': 'छोड़ें', 'next': 'आगे', 'start': 'शुरू करें',
     'onb1T': 'रसोई से औषधि तक',

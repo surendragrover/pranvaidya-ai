@@ -3,7 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../theme.dart';
 import 'onboarding_screen.dart';
+import 'auth_screen.dart';
 import 'home_screen.dart';
+import '../services/auth_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -45,9 +47,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     await Future.wait([warm, Future.delayed(const Duration(milliseconds: 2300))]);
     if (!mounted) return;
     final seen = prefs.getBool('pv_onboarded') ?? false;
+    final signed = await AuthService.isSignedIn();
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 700),
-      pageBuilder: (_, __, ___) => seen ? const HomeScreen() : const OnboardingScreen(),
+      pageBuilder: (_, __, ___) => !seen ? const OnboardingScreen() : (signed ? const HomeScreen() : const AuthScreen()),
       transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
     ));
   }

@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n.dart';
 import '../theme.dart';
+import 'auth_screen.dart';
 import 'home_screen.dart';
 
 class _Page {
@@ -33,7 +34,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (!mounted) return;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 600),
-      pageBuilder: (_, __, ___) => const HomeScreen(),
+      pageBuilder: (_, __, ___) => const AuthScreen(),
       transitionsBuilder: (_, a, __, c) => FadeTransition(opacity: a, child: c),
     ));
   }

@@ -4,10 +4,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n.dart';
 import 'theme.dart';
 import 'screens/splash_screen.dart';
+import 'services/auth_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await loadLang();
+  await AuthService.init();
   runApp(const PranVaidyaApp());
 }
 

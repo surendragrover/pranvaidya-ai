@@ -159,24 +159,40 @@ def _kw_hit(query_lower, kw):
         return _re.search(r"(?<![a-z0-9])" + _re.escape(k) + r"(?![a-z0-9])", query_lower) is not None
     return k in query_lower
 
-def check_verified_knowledge(user_query: str):
+LANG_META = {
+    "English": ("", "Traditional Treatment Analysis", ("Home Remedies", "Classical Supportive Herbs", "Pathya (Recommended)", "Apathya (Avoid)", "Caution", "See a doctor if"), "⚠️ *Educational guidance based on classical texts; consult a qualified Vaidya/doctor before starting any remedy.*"),
+    "Hindi": ("_hi", "पारंपरिक चिकित्सा विश्लेषण", ("घरेलू उपचार", "शास्त्रीय सहायक जड़ी-बूटियाँ", "पथ्य (क्या खाएं/करें)", "अपथ्य (क्या परहेज करें)", "सावधानी", "डॉक्टर को कब दिखाएं"), "⚠️ *यह शास्त्रीय ग्रंथों पर आधारित शैक्षणिक मार्गदर्शन है; कोई भी उपचार शुरू करने से पहले योग्य वैद्य या डॉक्टर से परामर्श लें।*"),
+    "Sanskrit": ("_sa", "पारम्परिकचिकित्साविश्लेषणम्", ("गृहोपचाराः", "शास्त्रीयसहायकौषधयः", "पथ्यम् (सेवनीयम्)", "अपथ्यम् (वर्जनीयम्)", "सावधानता", "चिकित्सकं कदा दर्शयेत्"), "⚠️ *इदं शास्त्रीयग्रन्थेषु आधारितं शैक्षणिकं मार्गदर्शनम् अस्ति; किमपि उपचारम् आरब्धुं पूर्वं योग्यवैद्यं चिकित्सकं वा परामृशन्तु।*"),
+    "Urdu": ("_ur", "روایتی علاج کا تجزیہ", ("گھریلو علاج", "کلاسیکی معاون جڑی بوٹیاں", "پتھیہ (پرہیز اور مفید غذا)", "اپتھیہ (جن چیزوں سے بچیں)", "احتیاط", "ڈاکٹر کو کب دکھائیں"), "⚠️ *یہ کلاسیکی کتب پر مبنی تعلیمی رہنمائی ہے؛ کوئی بھی علاج شروع کرنے سے پہلے مستند حکیم، ویدیہ یا ڈاکٹر سے مشورہ کریں۔*"),
+    "Bengali": ("_bn", "ঐতিহ্যবাহী চিকিৎসা বিশ্লেষণ", ("ঘরোয়া প্রতিকার", "শাস্ত্রীয় সহায়ক ভেষজ", "পথ্য (করণীয় ও খাদ্য)", "অপথ্য (বর্জনীয়)", "সতর্কতা", "কখন ডাক্তার দেখাবেন"), "⚠️ *এটি শাস্ত্রীয় গ্রন্থের ওপর ভিত্তি করে শিক্ষামূলক নির্দেশিকা; যেকোনো চিকিৎসা শুরু করার আগে যোগ্য বৈদ্য বা ডাক্তারের পরামর্শ নিন।*"),
+    "Arabic": ("_ar", "تحليل العلاج التقليدي", ("العلاجات المنزلية", "الأعشاب الكلاسيكية الداعمة", "باثيا (الموصى به)", "أباثيا (ما يجب تجنبه)", "تنبيه", "متى تراجع الطبيب"), "⚠️ *هذا إرشاد تثقيفي مستند إلى النصوص الكلاسيكية؛ استشر طبيب أيورفيدا أو طبيباً مؤهلاً قبل البدء بأي علاج.*"),
+    "Chinese": ("_zh", "传统疗法分析", ("家庭调理方法", "经典辅助草药", "宜食与宜行 (Pathya)", "忌食与禁忌 (Apathya)", "注意事项", "何时就医"), "⚠️ *本内容为基于经典文献的健康科普指导；开始任何调理前请咨询合格的阿育吠陀医师或医生。*"),
+    "Spanish": ("_es", "Análisis de Tratamiento Tradicional", ("Remedios Caseros", "Hierbas Clásicas de Apoyo", "Pathya (Recomendado)", "Apathya (Evitar)", "Precaución", "Cuándo consultar al médico"), "⚠️ *Orientación educativa basada en textos clásicos; consulte a un médico o Vaidya calificado antes de iniciar cualquier remedio.*"),
+    "French": ("_fr", "Analyse du Traitement Traditionnel", ("Remèdes Maison", "Plantes Classiques de Soutien", "Pathya (Recommandé)", "Apathya (À éviter)", "Précaution", "Quand consulter un médecin"), "⚠️ *Conseils éducatifs basés sur les textes classiques ; consultez un Vaidya ou un médecin qualifié avant de commencer tout remède.*"),
+    "Portuguese": ("_pt", "Análise de Tratamento Tradicional", ("Remédios Caseiros", "Ervas Clássicas de Apoio", "Pathya (Recomendado)", "Apathya (Evitar)", "Precaução", "Quando consultar um médico"), "⚠️ *Orientação educacional baseada em textos clássicos; consulte um Vaidya ou médico qualificado antes de iniciar qualquer remédio.*")
+}
+
+def check_verified_knowledge(user_query: str, lang: str = "English"):
     query_lower = user_query.lower()
-    for disease in VERIFIED_DATA:          # आपातकालीन रोग फ़ाइल में सबसे ऊपर हैं, इसलिए पहले मिलेंगे
+    sfx, header, labels, disc = LANG_META.get(lang, LANG_META["English"])
+    keys = ("home_remedies", "classical_herbs", "pathya", "apathya", "caution", "see_doctor")
+    for disease in VERIFIED_DATA:
         for kw in disease["keywords"]:
             if _kw_hit(query_lower, kw):
                 parts = []
-                if disease.get("warning"):
-                    parts.append(disease["warning"])
-                if disease.get("analysis"):
-                    parts.append("### Traditional Treatment Analysis ###\n" + disease["analysis"])
-                for label, key in (("Home Remedies", "home_remedies"), ("Classical Supportive Herbs", "classical_herbs"),
-                                   ("Pathya (Recommended)", "pathya"), ("Apathya (Avoid)", "apathya"),
-                                   ("Caution", "caution"), ("See a doctor if", "see_doctor")):
-                    if disease.get(key):   # FIX (Hark): खाली खंड न दिखाएँ (आपातकालीन रोगों में सिर्फ़ चेतावनी है)
-                        parts.append(f"**{label}:** {disease[key]}")
-                parts.append("⚠️ *Educational guidance based on classical texts; consult a qualified Vaidya/doctor before starting any remedy.*")
+                w_val = disease.get("warning" + sfx) or disease.get("warning")
+                if w_val:
+                    parts.append(w_val)
+                a_val = disease.get("analysis" + sfx) or disease.get("analysis")
+                if a_val:
+                    parts.append(f"### {header} ###\n" + a_val)
+                for label, base_key in zip(labels, keys):
+                    val = disease.get(base_key + sfx) or disease.get(base_key)
+                    if val:
+                        parts.append(f"**{label}:** {val}")
+                parts.append(disc)
                 return "\n\n".join(parts)
-    return None  # कोई मैच नहीं मिला, अब AI मॉडल चलाएं
+    return None
 
 @app.cls(
     image=vaidya_image,
@@ -244,17 +260,17 @@ class PranaVaidyaGPU:
         prakriti = item.get("prakriti", "Unknown")
         max_tokens = int(item.get("max_tokens", 280))
 
-        # 1. पहले 30 जाँचे हुए रोगों की फ़ाइल में खोजें; मिला तो LoRA मॉडल नहीं चलेगा
-        verified_reply = check_verified_knowledge(message)
-        if verified_reply:
-            return {"reply": verified_reply, "detected_language": "English",
-                    "source": "verified_classical_kb", "engine": "PranVaidya Verified Classical KB"}
-
         detected_lang = (
             self.rules.detect_language_from_script(message, fallback="English")
             if language == "Auto"
             else language
         )
+
+        # 1. पहले 30 जाँचे हुए रोगों की फ़ाइल में खोजें; मिला तो LoRA मॉडल नहीं चलेगा
+        verified_reply = check_verified_knowledge(message, detected_lang)
+        if verified_reply:
+            return {"reply": verified_reply, "detected_language": detected_lang,
+                    "source": "verified_classical_kb", "engine": "PranVaidya Verified Classical KB"}
 
         history = item.get("history", [])  # पिछले संवाद (यदि मल्टी-टर्न चैट हो)
 

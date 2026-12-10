@@ -2,25 +2,33 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-/// PranVaidya Classical Knowledge Base (assets/kb/kb_en.json).
+/// PranVaidya Classical Knowledge Base (assets/kb/kb_<lang>.json, English fallback).
 /// Common conditions are answered from this reviewed text first, instantly and offline.
 /// Only questions that match nothing here go to the AI engine.
 class KbService {
-  static Map<String, dynamic>? _ui;
-  static List<Map<String, dynamic>> _conditions = [];
-  static bool _loaded = false;
+  static const Map<String, String> _codes = {
+    'English': 'en', 'Hindi': 'hi', 'Sanskrit': 'sa', 'Urdu': 'ur', 'Bengali': 'bn',
+    'Arabic': 'ar', 'Chinese': 'zh', 'Spanish': 'es', 'French': 'fr', 'Portuguese': 'pt',
+  };
+  static final Map<String, Map<String, dynamic>> _ui = {};
+  static final Map<String, List<Map<String, dynamic>>> _conds = {};
 
-  static Future<void> _load() async {
-    if (_loaded) return;
+  static Future<String> _load(String language) async {
+    final code = _codes[language] ?? 'en';
+    if (_conds.containsKey(code)) return code;
     try {
-      final raw = await rootBundle.loadString('assets/kb/kb_en.json');
+      final raw = await rootBundle.loadString('assets/kb/kb_$code.json');
       final data = jsonDecode(raw) as Map<String, dynamic>;
-      _ui = Map<String, dynamic>.from(data['_ui'] as Map);
-      _conditions = (data['conditions'] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      _ui[code] = Map<String, dynamic>.from(data['_ui'] as Map);
+      _conds[code] = (data['conditions'] as List).map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      return code;
     } catch (_) {
-      _conditions = [];
+      if (code == 'en') {
+        _conds['en'] = [];
+        return 'en';
+      }
+      return _load('English'); // language file missing: fall back to English
     }
-    _loaded = true;
   }
 
   static bool _hit(String text, String kw) {
@@ -33,13 +41,14 @@ class KbService {
   }
 
   /// Returns a ready answer in markdown, or null when nothing matches.
-  static Future<String?> answer(String message) async {
-    await _load();
-    if (_conditions.isEmpty) return null;
+  static Future<String?> answer(String message, {String language = 'English'}) async {
+    final code = await _load(language);
+    final conditions = _conds[code] ?? const [];
+    if (conditions.isEmpty) return null;
     final text = ' ${message.toLowerCase()} ';
     Map<String, dynamic>? best;
     int bestScore = 0;
-    for (final c in _conditions) {
+    for (final c in conditions) {
       final kws = (c['keywords'] as List).map((e) => e.toString());
       int score = 0;
       for (final k in kws) {
@@ -52,21 +61,20 @@ class KbService {
         best = c;
       }
     }
-    return best == null ? null : _render(best);
+    return best == null ? null : _render(best, _ui[code]!);
   }
 
-  static String _list(String key, Map<String, dynamic> c) {
+  static String _list(String key, Map<String, dynamic> c, Map<String, dynamic> ui) {
     final items = c[key];
     if (items is! List || items.isEmpty) return '';
-    final b = StringBuffer('\n**${_ui![key]}**\n');
+    final b = StringBuffer('\n**${ui[key]}**\n');
     for (final i in items) {
       b.writeln('- $i');
     }
     return b.toString();
   }
 
-  static String _render(Map<String, dynamic> c) {
-    final ui = _ui!;
+  static String _render(Map<String, dynamic> c, Map<String, dynamic> ui) {
     final b = StringBuffer();
     if (c['emergency'] == true) {
       b.writeln('## ${ui['emergency_title']}');
@@ -79,7 +87,7 @@ class KbService {
     if (c['red_flags'] != null) b.writeln('\n> **${ui['warning']}:** ${c['red_flags']}');
     if (c['about'] != null) b.writeln('\n**${ui['about']}**\n${c['about']}');
     for (final k in ['ayurveda', 'home', 'unani', 'tcm', 'pathya', 'apathya', 'lifestyle']) {
-      b.write(_list(k, c));
+      b.write(_list(k, c, ui));
     }
     b.writeln('\n_${ui['dose_note']}_');
     if (c['caution'] != null) b.writeln('\n**${ui['caution']}:** ${c['caution']}');

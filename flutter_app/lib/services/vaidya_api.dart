@@ -32,8 +32,8 @@ class VaidyaApi {
     List<Map<String, String>> history = const [],
   }) async {
     // Classical Knowledge Base first: reviewed answers for common conditions, instant and offline.
-    final kb = await KbService.answer(message);
-    if (kb != null) return VaidyaReply(kb, 'English');
+    final kb = await KbService.answer(message, language: language);
+    if (kb != null) return VaidyaReply(kb, language);
 
     final body = jsonEncode({
       'message': message,

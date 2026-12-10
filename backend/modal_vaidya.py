@@ -19,6 +19,7 @@ vaidya_image = (
         "pydantic"
     )
     .env({"HF_HOME": "/cache/huggingface"})
+    .add_local_file("verified_diseases.json", "/root/verified_diseases.json")  # 30 जाँचे हुए रोग
 )
 
 app = modal.App("pranavaidya-gpu-server")
@@ -78,6 +79,34 @@ def _is_term_dump(ln, lang):
         return True
     return False
 
+_FALLBACK = {
+    "Hindi": "इस सवाल का भरोसेमंद शास्त्रीय उत्तर अभी नहीं बन पाया। कृपया लक्षण, कब से है, उम्र और चल रही दवाएँ लिखकर दोबारा पूछें। गंभीर या लगातार समस्या में डॉक्टर/वैद्य से मिलें।",
+    "English": "I couldn't form a reliable classical answer to this just now. Please ask again with your symptoms, how long you've had them, your age and any medicines you take. For serious or persistent problems, see a doctor or qualified Vaidya.",
+}
+_CORPUS_LEAK = _re.compile(r"^\s*\d{1,4}\s+(chapter|अध्याय)\b|\bchapter\s+[ivx\d]+\s+introduction\b|\bthe present work is intended\b", _re.I)
+
+def _is_degenerate(ln):
+    """Hark v3: किताब-कॉर्पस का रिसाव या शब्दों की लंबी झड़ी (बिना विराम के) पहचानें"""
+    if _CORPUS_LEAK.search(ln):
+        return True
+    words = ln.split()
+    if len(words) < 45:
+        return False
+    stops = len(_re.findall(r"[.!?।॥;:]", ln))
+    if len(words) / (stops + 1) > 45:   # 45+ शब्द बिना वाक्य-अंत के
+        return True
+    commas = len(_re.findall(r"[,،，]", ln))
+    if len(words) > 120 and (stops + commas) < len(words) / 25:
+        return True
+    return False
+
+def reply_is_degenerate(reply):
+    body = [ln for ln in (reply or "").split("\n") if ln.strip()]
+    if not body:
+        return True
+    bad = sum(len(ln) for ln in body if _is_degenerate(ln) or _is_term_dump(ln, "English"))
+    return bad > 0.4 * sum(len(ln) for ln in body)
+
 def hark_guardrail(user_msg, reply, lang):
     low_u = (user_msg or "").lower()
     is_dm = any(w in low_u for w in _DM_WORDS)
@@ -91,7 +120,7 @@ def hark_guardrail(user_msg, reply, lang):
     lines, removed = [], False
     for ln in reply.split("\n"):
         l = ln.lower()
-        if any(b in l for b in _BLOCKED) or _is_term_dump(ln, lang):
+        if any(b in l for b in _BLOCKED) or _is_term_dump(ln, lang) or _is_degenerate(ln):
             removed = True; continue
         if is_dm and any(sw in l for sw in _SWEET) and not any(a in l for a in _STRONG_AVOID):
             removed = True; continue
@@ -103,12 +132,51 @@ def hark_guardrail(user_msg, reply, lang):
     reply = "\n".join(lines)
     reply = _re.sub(r"[ \t]{2,}", " ", reply)
     reply = _re.sub(r"\n{3,}", "\n\n", reply).strip()
+    # Hark v3: मॉडल का पूरा जवाब हट गया हो तो साफ़ संदेश
+    core = "\n".join(l for l in reply.split("\n") if l.strip() and not l.strip().startswith("⚠️") and not _re.fullmatch(r"\s*#+[^\n]*#*\s*", l))
+    if not core.strip() and not is_dm:
+        reply = (_FALLBACK["Hindi"] if key == "Hindi" else _FALLBACK["English"]) + ("\n\n" + reply if reply.strip() else "")
     # 3) डायबिटीज़: चेतावनी + सही पथ्य-अपथ्य + शास्त्रीय विकल्प
     if is_dm:
         reply = _DM_WARN[key] + "\n\n" + reply + "\n\n" + _DM_DIET[key]
         if not any(h in reply.lower() for h in ["gudmar", "गुडमार", "vijaysar", "विजयसार"]):
             reply += "\n\n" + _DM_SAFE[key]
     return reply, removed
+
+# ---------- Deterministic Verified Knowledge Routing (his design, 2026-12-10) ----------
+import json
+VERIFIED_FILE = "/root/verified_diseases.json"
+try:
+    with open(VERIFIED_FILE, "r", encoding="utf-8") as f:
+        VERIFIED_DATA = json.load(f)
+except FileNotFoundError:          # deploy मशीन पर (लोकल) फ़ाइल container path पर नहीं होती
+    VERIFIED_DATA = []
+
+def _kw_hit(query_lower, kw):
+    k = kw.lower()
+    # FIX (Hark): छोटे English शब्द ("bp", "uti", "tsh") पूरे शब्द के रूप में ही मिलें, नहीं तो "beautiful" में "uti" मिल जाता
+    if k.isascii() and len(k) <= 4:
+        return _re.search(r"(?<![a-z0-9])" + _re.escape(k) + r"(?![a-z0-9])", query_lower) is not None
+    return k in query_lower
+
+def check_verified_knowledge(user_query: str):
+    query_lower = user_query.lower()
+    for disease in VERIFIED_DATA:          # आपातकालीन रोग फ़ाइल में सबसे ऊपर हैं, इसलिए पहले मिलेंगे
+        for kw in disease["keywords"]:
+            if _kw_hit(query_lower, kw):
+                parts = []
+                if disease.get("warning"):
+                    parts.append(disease["warning"])
+                if disease.get("analysis"):
+                    parts.append("### Traditional Treatment Analysis ###\n" + disease["analysis"])
+                for label, key in (("Home Remedies", "home_remedies"), ("Classical Supportive Herbs", "classical_herbs"),
+                                   ("Pathya (Recommended)", "pathya"), ("Apathya (Avoid)", "apathya"),
+                                   ("Caution", "caution"), ("See a doctor if", "see_doctor")):
+                    if disease.get(key):   # FIX (Hark): खाली खंड न दिखाएँ (आपातकालीन रोगों में सिर्फ़ चेतावनी है)
+                        parts.append(f"**{label}:** {disease[key]}")
+                parts.append("⚠️ *Educational guidance based on classical texts; consult a qualified Vaidya/doctor before starting any remedy.*")
+                return "\n\n".join(parts)
+    return None  # कोई मैच नहीं मिला, अब AI मॉडल चलाएं
 
 @app.cls(
     image=vaidya_image,
@@ -176,6 +244,12 @@ class PranaVaidyaGPU:
         prakriti = item.get("prakriti", "Unknown")
         max_tokens = int(item.get("max_tokens", 280))
 
+        # 1. पहले 30 जाँचे हुए रोगों की फ़ाइल में खोजें; मिला तो LoRA मॉडल नहीं चलेगा
+        verified_reply = check_verified_knowledge(message)
+        if verified_reply:
+            return {"reply": verified_reply, "detected_language": "English",
+                    "source": "verified_classical_kb", "engine": "PranVaidya Verified Classical KB"}
+
         detected_lang = (
             self.rules.detect_language_from_script(message, fallback="English")
             if language == "Auto"
@@ -206,33 +280,48 @@ class PranaVaidyaGPU:
         use_adapter = str(item.get("adapter", "true")).lower() not in ("0", "false", "no", "off")
         import contextlib
         ctx = contextlib.nullcontext() if use_adapter else self.model.disable_adapter()
-        with torch.inference_mode(), ctx:
-            outputs = self.model.generate(
-                input_ids=inputs,
-                attention_mask=enc["attention_mask"],
-                max_new_tokens=max_tokens,
-                temperature=0.1,
-                top_p=0.88,
-                repetition_penalty=1.22,
-                no_repeat_ngram_size=3,
-                do_sample=True,
-                pad_token_id=self.tokenizer.pad_token_id,
-                eos_token_id=eos_ids,
-                suppress_tokens=[sot_id] if sot_id is not None else None,
-                stop_strings=["<end_of_turn>", "\nmodel"],
-                tokenizer=self.tokenizer
-            )
+        # FIX (Hark v3): repetition_penalty 1.22 + no_repeat_ngram_size 3 मॉडल को समानार्थी शब्दों की झड़ी में धकेलते थे
+        def _gen(sample=True):
+            with torch.inference_mode(), ctx:
+                return self.model.generate(
+                    input_ids=inputs,
+                    attention_mask=enc["attention_mask"],
+                    max_new_tokens=max_tokens,
+                    temperature=0.1,
+                    top_p=0.88,
+                    repetition_penalty=1.1,
+                    no_repeat_ngram_size=0,
+                    do_sample=sample,
+                    pad_token_id=self.tokenizer.pad_token_id,
+                    eos_token_id=eos_ids,
+                    suppress_tokens=[sot_id] if sot_id is not None else None,
+                    stop_strings=["<end_of_turn>", "\nmodel"],
+                    tokenizer=self.tokenizer
+                )
 
-        raw_reply = self.tokenizer.decode(outputs[0][inputs.shape[-1]:], skip_special_tokens=True)
-        for _s in ("<end_of_turn>", "\nmodel", "<start_of_turn>"):
-            raw_reply = raw_reply.split(_s)[0]
-        raw_reply = raw_reply.strip()
+        def _decode(out):
+            r = self.tokenizer.decode(out[0][inputs.shape[-1]:], skip_special_tokens=True)
+            for _s in ("<end_of_turn>", "\nmodel", "<start_of_turn>"):
+                r = r.split(_s)[0]
+            return r.strip()
+
+        outputs = _gen(True)
+        retried = False
+        if reply_is_degenerate(_decode(outputs)):
+            retried = True
+            outputs = _gen(False)   # एक बार greedy दोबारा
+
+        raw_reply = _decode(outputs)
         final_reply = self.rules.enforce_post_rules(message, raw_reply, language=detected_lang)
         final_reply, _blocked = hark_guardrail(message, final_reply, detected_lang)
+        # Hark v3: खाली/अधूरा मुख्य भाग हो तो खाली heading न दिखाएँ
+        final_reply = _re.sub(r"(#{2,}\s*[^#\n]{1,60}\s*#{2,})\s*(?=\n\s*(⚠️|Pathya|पथ्य|$))", "", final_reply)
+        final_reply = _re.sub(r"\n{3,}", "\n\n", final_reply).strip()
 
         return {
             "reply": final_reply,
             "detected_language": detected_lang,
-            "engine": "Modal T4 GPU" + (" + Classical-Adapter (LoRA)" if use_adapter else "") + " + PranaVaidyaRuleEngine v4.1 + Guardrail v2",
-            **({"adapter_info": self.adapter_info, "blocked_lines": _blocked, "raw_reply": raw_reply, "raw_full": self.tokenizer.decode(outputs[0][inputs.shape[-1]:], skip_special_tokens=False)} if item.get("debug") else {})
+            "source": "ai_vaidya_model",
+            "engine": "Modal T4 GPU" + (" + Classical-Adapter (LoRA)" if use_adapter else "") + " + PranaVaidyaRuleEngine v4.1 + Guardrail v3",
+            **({"adapter_info": self.adapter_info, "blocked_lines": _blocked, "retried": retried, "raw_reply": raw_reply, "raw_full": self.tokenizer.decode(outputs[0][inputs.shape[-1]:], skip_special_tokens=False)} if item.get("debug") else {})
         }

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:http/http.dart' as http;
 
+import 'kb_service.dart';
+
 class VaidyaReply {
   final String text;
   final String lang;
@@ -29,6 +31,10 @@ class VaidyaApi {
     required String prakriti,
     List<Map<String, String>> history = const [],
   }) async {
+    // Classical Knowledge Base first: reviewed answers for common conditions, instant and offline.
+    final kb = await KbService.answer(message);
+    if (kb != null) return VaidyaReply(kb, 'English');
+
     final body = jsonEncode({
       'message': message,
       'language': language,
@@ -55,7 +61,6 @@ class VaidyaApi {
       }
     }
     return const VaidyaReply(
-      'PranVaidya abhi jawab nahi de paaya. Kripya dobara bhejein.\n\n'
       'PranVaidya could not answer right now. Please send again.',
       'English',
       ok: false,

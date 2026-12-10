@@ -1,0 +1,1659 @@
+{
+ "_ui": {
+  "emergency_title": "🚨 EMERGENCY — act now",
+  "warning": "🚨 Warning",
+  "about": "🩺 Understanding (Ayurvedic view)",
+  "ayurveda": "🌿 Classical Ayurvedic support",
+  "home": "🏠 Home remedies (Dadi Maa ke Nuskhe)",
+  "unani": "🌙 Unani support",
+  "tcm": "☯️ TCM support",
+  "pathya": "✅ Eat / do (Pathya)",
+  "apathya": "❌ Avoid (Apathya)",
+  "lifestyle": "🧘 Lifestyle & Yoga",
+  "caution": "⚠️ Caution",
+  "doctor": "👨‍⚕️ See a doctor if",
+  "dose_note": "Dose and duration to be set by a qualified Vaidya / Hakim / practitioner, especially if you take other medicines.",
+  "disclaimer": "This is general guidance based on classical texts. It does not replace a doctor. Do not stop any prescribed medicine on your own.",
+  "nomatch": "Please tell me a little more so I can guide you properly: your main symptom, since when, your age, and any medicines or existing illness (sugar, BP, thyroid, pregnancy).",
+  "general_tips": "Meanwhile: eat light warm freshly cooked food, drink warm water, sleep on time, and avoid self-medication with strong herbs.",
+  "engine": "PranaVaidya Classical Knowledge Base"
+ },
+ "conditions": [
+  {
+   "id": "chest_pain",
+   "emergency": true,
+   "name": "Chest pain (possible heart attack)",
+   "keywords": [
+    "chest pain",
+    "heart attack",
+    "pain in chest",
+    "chest tightness",
+    "left arm pain",
+    "angina",
+    "seene me dard",
+    "sine me dard",
+    "chhati me dard",
+    "dil ka daura",
+    "सीने में दर्द",
+    "सीने मे दर्द",
+    "छाती में दर्द",
+    "छाती मे दर्द",
+    "दिल का दौरा",
+    "हार्ट अटैक"
+   ],
+   "red_flags": "Chest pain or pressure, especially spreading to the left arm, jaw or back, with sweating, breathlessness or nausea can be a HEART ATTACK. Call an ambulance now (India 112 / 108). Chew one plain aspirin 300 mg only if you are not allergic and a doctor has not told you to avoid it. Do not walk or drive yourself. Do not wait for home remedies.",
+   "doctor": "Immediately — this is an emergency."
+  },
+  {
+   "id": "stroke",
+   "emergency": true,
+   "name": "Stroke signs (paralysis)",
+   "keywords": [
+    "stroke",
+    "paralysis",
+    "face drooping",
+    "slurred speech",
+    "sudden weakness",
+    "lakwa",
+    "laqwa",
+    "paralysis attack",
+    "muh tedha",
+    "लकवा",
+    "पैरालिसिस",
+    "मुँह टेढ़ा",
+    "मुंह टेढ़ा",
+    "स्ट्रोक"
+   ],
+   "red_flags": "Sudden face drooping, arm or leg weakness, slurred speech, sudden loss of vision or balance = STROKE. Note the time and go to a hospital with a CT scan now (India 112 / 108). Every minute matters. Give nothing by mouth.",
+   "doctor": "Immediately — this is an emergency."
+  },
+  {
+   "id": "gangrene",
+   "emergency": true,
+   "name": "Non-healing / blackening wound (diabetic foot, gangrene)",
+   "keywords": [
+    "gangrene",
+    "black wound",
+    "wound not healing",
+    "foot ulcer",
+    "diabetic foot",
+    "ghav bhar nahi",
+    "ghaav",
+    "kala pad",
+    "sadan",
+    "pus in wound",
+    "गैंग्रीन",
+    "घाव नहीं भर",
+    "घाव भर नहीं",
+    "काला पड़",
+    "सड़न",
+    "घाव में मवाद"
+   ],
+   "red_flags": "A wound that turns black, smells, has pus, spreading redness, or comes with fever — especially in diabetes — can be GANGRENE and can spread fast. Go to a surgeon / hospital today. Do not apply home pastes, heat or tight bandages on it.",
+   "ayurveda": [
+    "After the surgeon's treatment, Jatyadi Taila / Jatyadi Ghrita dressing may be used for wound healing (Sharangdhar Samhita) — only with your doctor's approval",
+    "Strict blood-sugar control is the main treatment"
+   ],
+   "pathya": [
+    "Strict sugar control as per your doctor",
+    "Protein-rich food: moong dal, paneer in moderation",
+    "Keep the foot clean, dry, elevated"
+   ],
+   "apathya": [
+    "Walking barefoot",
+    "Hot water bottle or fomentation on numb feet",
+    "Tight footwear",
+    "Sugar, sweets, smoking, alcohol"
+   ],
+   "doctor": "Today — surgeon / diabetic foot clinic."
+  },
+  {
+   "id": "suicidal",
+   "emergency": true,
+   "name": "Thoughts of self-harm",
+   "keywords": [
+    "suicide",
+    "kill myself",
+    "end my life",
+    "self harm",
+    "want to die",
+    "atmahatya",
+    "marna chahta",
+    "marna chahti",
+    "jeena nahi",
+    "आत्महत्या",
+    "मरना चाहता",
+    "मरना चाहती",
+    "जीना नहीं चाहता",
+    "जीना नहीं चाहती",
+    "खुदकुशी"
+   ],
+   "red_flags": "You matter, and help is available right now. Please call India's Tele-MANAS helpline 14416 (free, 24×7) or 112, or tell someone near you immediately. Stay with a trusted person and keep away from anything you could hurt yourself with.",
+   "doctor": "Right now — call 14416 or 112."
+  },
+  {
+   "id": "diabetes",
+   "name": "Diabetes (Madhumeha / Prameha)",
+   "keywords": [
+    "diabetes",
+    "diabetic",
+    "blood sugar",
+    "high sugar",
+    "sugar level",
+    "glucose",
+    "hba1c",
+    "madhumeh",
+    "prameha",
+    "sugar badh",
+    "sugar rehti",
+    "sugar hai",
+    "meri sugar",
+    "शुगर",
+    "मधुमेह",
+    "डायबिटीज",
+    "डायबिटीज़",
+    "प्रमेह",
+    "ब्लड शुगर"
+   ],
+   "red_flags": "Blood sugar above 300 mg/dL, extreme thirst, vomiting, abdominal pain, breathlessness, drowsiness or confusion, or any foot wound needs a doctor / hospital immediately. Never stop insulin or prescribed tablets on your own.",
+   "about": "In Ayurveda, Madhumeha is a type of Prameha caused mainly by Kapha and Meda (fat) imbalance with weak Agni; long-standing cases involve Vata.",
+   "ayurveda": [
+    "Nisha-Amalaki (turmeric + amla) — a classical Prameha combination (Ashtanga Hridaya)",
+    "Gudmar (Gymnema)",
+    "Vijaysar (Pterocarpus marsupium)",
+    "Jamun seed powder",
+    "Fenugreek (methi) seeds",
+    "Guduchi (Giloy)"
+   ],
+   "home": [
+    "1 tsp methi seeds soaked overnight, eat in the morning with the water",
+    "Bitter gourd (karela) or bottle gourd vegetable regularly",
+    "A pinch of turmeric in warm water"
+   ],
+   "unani": [
+    "Gurmar Booti",
+    "Tukhm-e-Methi (fenugreek seeds)",
+    "Jamun seed (Maghz-e-Jamun)"
+   ],
+   "tcm": [
+    "Diet therapy with bitter melon, millet and barley; acupuncture and formulas only with a licensed TCM practitioner"
+   ],
+   "pathya": [
+    "Barley (jau), millets (bajra, jowar, ragi), moong dal",
+    "Bitter gourd, bottle gourd, fenugreek leaves, green vegetables",
+    "Small, regular meals; a little amla or jamun",
+    "Daily brisk walk 30–45 minutes if able"
+   ],
+   "apathya": [
+    "Sugar, jaggery, honey, sweets, sweet juices",
+    "Maida (refined flour), excess white rice, potato in excess",
+    "Fried food, curd at night, daytime sleep",
+    "Smoking and alcohol"
+   ],
+   "lifestyle": [
+    "Walk after meals",
+    "Yoga: Mandukasana, Ardha Matsyendrasana, Pranayama (Kapalbhati gently, Anulom Vilom)",
+    "Check sugar regularly and keep a log",
+    "Inspect feet daily for cuts or colour change"
+   ],
+   "caution": "Herbs like Gudmar and Vijaysar can lower sugar further along with your tablets/insulin — check sugar often and tell your doctor. Avoid sugar-based formulations (Avaleha, Chyawanprash, Sitopaladi in large amounts).",
+   "doctor": "Sugar stays above 250 mg/dL, HbA1c above 8%, any foot wound, numbness, blurred vision, or frequent infections."
+  },
+  {
+   "id": "acidity",
+   "name": "Acidity / Heartburn (Amlapitta)",
+   "keywords": [
+    "acidity",
+    "heartburn",
+    "acid reflux",
+    "gerd",
+    "sour burp",
+    "burning chest",
+    "gas acidity",
+    "amlapitta",
+    "khatti dakar",
+    "seene me jalan",
+    "sine me jalan",
+    "pet me jalan",
+    "acidity hai",
+    "एसिडिटी",
+    "अम्लपित्त",
+    "खट्टी डकार",
+    "सीने में जलन",
+    "पेट में जलन"
+   ],
+   "red_flags": "Vomiting blood or black stools, difficulty swallowing, weight loss, or chest pain with sweating needs a doctor immediately.",
+   "about": "Amlapitta is caused by aggravated Pitta (sour and sharp quality) due to spicy, sour, fried food, irregular meals, stress and late nights.",
+   "ayurveda": [
+    "Avipattikar Churna (Bhaishajya Ratnavali, Amlapitta chikitsa)",
+    "Kamdudha Rasa (plain, without mukta)",
+    "Shatavari",
+    "Yashtimadhu (licorice) — not if you have high BP",
+    "Amalaki (amla)"
+   ],
+   "home": [
+    "1 glass cool (not iced) milk or coconut water",
+    "Soaked fennel (saunf) water, or chew 1 tsp saunf after meals",
+    "1 tsp gulkand (not for diabetics)",
+    "Amla juice 15–20 ml in water"
+   ],
+   "unani": [
+    "Arq-e-Saunf (fennel distillate)",
+    "Isabgol husk",
+    "Gulkand (rose petal jam) — not for diabetics"
+   ],
+   "tcm": [
+    "Cooling, bland diet; formulas such as Zuo Jin Wan only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Rice, wheat, barley, moong dal, lauki, tinda, ash gourd",
+    "Pomegranate, sweet apple, banana (if not diabetic), coconut water",
+    "Meals at fixed times, dinner by 8 pm"
+   ],
+   "apathya": [
+    "Chilli, pickle, vinegar, tomato and tamarind in excess",
+    "Tea and coffee on an empty stomach, alcohol, smoking",
+    "Fried, fermented and stale food",
+    "Lying down right after eating, late nights"
+   ],
+   "lifestyle": [
+    "Walk 100 steps after meals (Shatapavali)",
+    "Yoga: Vajrasana after meals, Sheetali and Sheetkari pranayama, Shavasana",
+    "Sleep with head slightly raised"
+   ],
+   "caution": "Licorice (Yashtimadhu) can raise blood pressure — avoid in hypertension. Gulkand contains sugar.",
+   "doctor": "Symptoms more than 3 weeks despite diet changes, age above 45 with new symptoms, vomiting, or black stools."
+  },
+  {
+   "id": "constipation",
+   "name": "Constipation (Vibandha)",
+   "keywords": [
+    "constipation",
+    "constipated",
+    "hard stool",
+    "no bowel movement",
+    "pet saaf nahi",
+    "pet saf nahi",
+    "kabz",
+    "qabz",
+    "kabj",
+    "vibandh",
+    "कब्ज",
+    "क़ब्ज़",
+    "पेट साफ नहीं",
+    "पेट साफ़ नहीं",
+    "विबंध"
+   ],
+   "red_flags": "Blood in stool, severe abdominal pain with vomiting, no gas or stool passing, or sudden change in bowel habit after 45 needs a doctor.",
+   "about": "Vibandha is mainly a Vata (dryness) disorder of the colon, worsened by low water, low fibre, irregular routine and suppressing the urge.",
+   "ayurveda": [
+    "Triphala Churna at bedtime with warm water (Charaka Samhita)",
+    "Haritaki (Abhaya) Churna",
+    "Isabgol (psyllium) husk with warm water or milk",
+    "Gandharvahastadi Kashaya / castor oil (Eranda) only occasionally under guidance"
+   ],
+   "home": [
+    "1–2 glasses warm water on waking",
+    "1 tsp cow ghee in warm milk at bedtime (if not diabetic-restricted on fats)",
+    "Soaked raisins (6–8) or 2 figs in the morning — diabetics avoid",
+    "Papaya, guava (with seeds removed if hard)"
+   ],
+   "unani": [
+    "Isabgol husk",
+    "Itrifal Mulayyin (a mild Unani laxative)",
+    "Gulkand — not for diabetics"
+   ],
+   "tcm": [
+    "Warm cooked vegetables, more fluids; formulas such as Ma Zi Ren Wan only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Warm, freshly cooked meals with a little ghee or oil",
+    "Green leafy vegetables, lauki, papaya, guava, pear",
+    "Whole wheat, oats, dalia, enough water through the day"
+   ],
+   "apathya": [
+    "Maida, biscuits, bakery, fast food",
+    "Very dry, cold or leftover food",
+    "Excess tea/coffee, too little water",
+    "Ignoring the urge to pass stool, long sitting"
+   ],
+   "lifestyle": [
+    "Fixed toilet time every morning",
+    "Yoga: Pavanamuktasana, Malasana, Vajrasana after food, Tadasana",
+    "30-minute walk daily"
+   ],
+   "caution": "Do not use strong purgatives (senna, castor oil) regularly. Raisins, figs and gulkand raise sugar.",
+   "doctor": "Constipation lasting more than 3 weeks, blood in stool, weight loss, or alternating diarrhoea and constipation."
+  },
+  {
+   "id": "hypertension",
+   "name": "High blood pressure (Uchcha Raktachapa)",
+   "keywords": [
+    "blood pressure",
+    "high bp",
+    "hypertension",
+    "bp high",
+    "bp rehta",
+    "bp badh",
+    "bp hai",
+    "raktachap",
+    "bp",
+    "ब्लड प्रेशर",
+    "बीपी",
+    "रक्तचाप",
+    "हाई बीपी"
+   ],
+   "red_flags": "BP above 180/120, or high BP with severe headache, chest pain, breathlessness, blurred vision, confusion or weakness of one side is an emergency — go to a hospital now.",
+   "about": "Ayurveda sees high BP as a Vata-Pitta imbalance affecting Rakta (blood) and the heart, worsened by salt, stress, poor sleep and excess weight.",
+   "ayurveda": [
+    "Arjuna bark (Arjuna Ksheerpaka) — a classical heart tonic (Charaka Samhita mentions Arjuna as Hridya)",
+    "Brahmi",
+    "Ashwagandha (for stress-related BP)",
+    "Jatamansi",
+    "Punarnava (if there is fluid retention)"
+   ],
+   "home": [
+    "Garlic: 1 small clove with water in the morning (if no bleeding disorder)",
+    "Lauki (bottle gourd) vegetable or fresh juice — taste it first; never drink bitter lauki juice",
+    "Reduce salt to under 1 tsp a day"
+   ],
+   "unani": [
+    "Arjun bark",
+    "Asrol (Rauwolfia) — only under a Hakim/doctor, never self-medicate"
+   ],
+   "tcm": [
+    "Calm, low-salt diet, tai chi; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Fresh fruits and vegetables, lauki, cucumber, leafy greens",
+    "Whole grains, moong dal, oats",
+    "Low salt, low fat; 7–8 hours of sleep"
+   ],
+   "apathya": [
+    "Extra salt, pickles, papad, namkeen, packaged food",
+    "Smoking, alcohol, excess tea/coffee",
+    "Fried food, red meat",
+    "Anger, overwork, late nights"
+   ],
+   "lifestyle": [
+    "Brisk walk 30 minutes daily",
+    "Yoga: Shavasana, Balasana, Anulom Vilom, Bhramari pranayama (avoid Kapalbhati and forceful breathing)",
+    "Check BP at home and keep a log"
+   ],
+   "caution": "Do not stop your BP tablets. Avoid Yashtimadhu (licorice) — it raises BP. Sarpagandha must never be taken without a doctor.",
+   "doctor": "BP stays above 140/90 on repeated checks, or any symptom listed in the warning."
+  },
+  {
+   "id": "knee_pain",
+   "name": "Knee / joint pain (Sandhivata — osteoarthritis)",
+   "keywords": [
+    "knee pain",
+    "joint pain",
+    "knees hurt",
+    "osteoarthritis",
+    "joint stiffness",
+    "ghutne me dard",
+    "ghutno me dard",
+    "joron me dard",
+    "jodon me dard",
+    "sandhivat",
+    "gathiya",
+    "घुटने में दर्द",
+    "घुटनों में दर्द",
+    "जोड़ों में दर्द",
+    "जोड़ों का दर्द",
+    "संधिवात",
+    "गठिया"
+   ],
+   "red_flags": "A hot, very swollen, red joint with fever, a sudden injury, or inability to bear weight needs a doctor promptly.",
+   "about": "Sandhivata is degeneration of joints due to aggravated Vata (dryness) with age, cold, injury or excess weight.",
+   "ayurveda": [
+    "Yogaraj Guggulu (Sharangdhar Samhita)",
+    "Dashmool Kwath",
+    "Ashwagandha",
+    "Shallaki (Boswellia)",
+    "Mahanarayan Taila for gentle massage (Bhaishajya Ratnavali)"
+   ],
+   "home": [
+    "Warm sesame or mustard oil massage, then warm fomentation",
+    "Half tsp turmeric in warm milk at night",
+    "Dry ginger (saunth) in food"
+   ],
+   "unani": [
+    "Roghan-e-Suranjan (massage oil)",
+    "Majoon Suranjan — only under a Hakim"
+   ],
+   "tcm": [
+    "Warmth, gentle movement, acupuncture through a licensed practitioner"
+   ],
+   "pathya": [
+    "Warm, cooked food with a little ghee",
+    "Moong dal, sesame, green vegetables, drumstick (moringa)",
+    "Keep weight in a healthy range"
+   ],
+   "apathya": [
+    "Cold, dry, stale food, excess raw salads",
+    "Exposure to cold, sitting on the floor for long",
+    "Excess fasting and late nights"
+   ],
+   "lifestyle": [
+    "Gentle knee exercises: quadriceps setting, straight leg raise",
+    "Yoga: Tadasana, Vrikshasana with support, Pavanamuktasana",
+    "Use a stick or knee support when needed"
+   ],
+   "caution": "Guggulu preparations should be avoided in pregnancy and used carefully with thyroid or blood-thinner medicines.",
+   "doctor": "Pain is worsening, the knee locks or gives way, or pain persists beyond 6 weeks."
+  },
+  {
+   "id": "amavata",
+   "name": "Rheumatoid-type arthritis (Amavata)",
+   "keywords": [
+    "rheumatoid",
+    "morning stiffness",
+    "finger joints swelling",
+    "joints swollen",
+    "amavat",
+    "gathiya bai",
+    "ungliyon ke jod",
+    "jod akad",
+    "आमवात",
+    "रूमेटाइड",
+    "उंगलियों के जोड़",
+    "जोड़ अकड़"
+   ],
+   "red_flags": "Fever with many swollen joints, sudden severe swelling, or eye pain/redness needs a doctor promptly.",
+   "about": "Amavata is caused by Ama (undigested toxins from weak Agni) combined with Vata, settling in the joints; stiffness is worse in the morning and in cold.",
+   "ayurveda": [
+    "Simhanad Guggulu (Chakradatta)",
+    "Rasnasaptak Kwath",
+    "Dry ginger (Shunthi) and Haritaki to clear Ama",
+    "Castor oil (Eranda Taila) small dose under guidance"
+   ],
+   "home": [
+    "Warm water through the day, boiled with a slice of dry ginger",
+    "Dry fomentation (hot sand/salt bag) — no oil massage while joints are swollen and hot",
+    "Light dinner, early"
+   ],
+   "unani": [
+    "Habb-e-Suranjan — only under a Hakim",
+    "Hot dry fomentation"
+   ],
+   "tcm": [
+    "Warm, easily digested food; treatment only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Light, warm food: moong dal khichdi, barley, old rice",
+    "Garlic, dry ginger, ajwain in cooking",
+    "Warm water"
+   ],
+   "apathya": [
+    "Curd, cold drinks, ice cream, heavy and fried food",
+    "Day sleep, sitting in AC/cold",
+    "Late heavy dinners"
+   ],
+   "lifestyle": [
+    "Gentle range-of-motion exercises in the morning",
+    "Yoga: Sukshma Vyayama (joint loosening), Anulom Vilom"
+   ],
+   "caution": "Rheumatoid arthritis can damage joints permanently — continue your rheumatologist's medicines; herbs are supportive only.",
+   "doctor": "Swelling in many joints, morning stiffness more than 1 hour, or symptoms beyond 6 weeks — see a rheumatologist."
+  },
+  {
+   "id": "cough_cold",
+   "name": "Cold, cough and sore throat (Pratishyaya / Kasa)",
+   "keywords": [
+    "cough",
+    "sore throat",
+    "running nose",
+    "runny nose",
+    "khansi",
+    "khaansi",
+    "sardi",
+    "zukam",
+    "jukam",
+    "gale me kharash",
+    "gala kharab",
+    "kasa",
+    "common cold",
+    "have a cold",
+    "caught a cold",
+    "खांसी",
+    "खाँसी",
+    "सर्दी",
+    "जुकाम",
+    "ज़ुकाम",
+    "गले में खराश",
+    "गला खराब"
+   ],
+   "red_flags": "Breathlessness, chest pain, high fever more than 3 days, blood in sputum, or cough more than 3 weeks needs a doctor (rule out pneumonia/TB).",
+   "about": "Common cold and cough are mostly Kapha-Vata disorders of the respiratory tract, triggered by cold, weak immunity and heavy food.",
+   "ayurveda": [
+    "Sitopaladi Churna with honey (Sharangdhar Samhita) — diabetics avoid, it contains sugar",
+    "Talisadi Churna (Sharangdhar Samhita)",
+    "Yashtimadhu (licorice) for dry cough — not in high BP",
+    "Tulsi, Vasa (Adusa) and Kantakari"
+   ],
+   "home": [
+    "Ginger-tulsi-black pepper kadha 2–3 times a day",
+    "Steam inhalation 2 times a day",
+    "Salt-water gargle with a pinch of turmeric",
+    "Turmeric milk at bedtime"
+   ],
+   "unani": [
+    "Joshanda (herbal decoction)",
+    "Khamira Banafsha — contains sugar, not for diabetics",
+    "Unnab, Sapistan in decoction"
+   ],
+   "tcm": [
+    "Ginger and scallion tea; formulas only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Warm water, soups, moong dal khichdi",
+    "Ginger, black pepper, tulsi, garlic in food",
+    "Rest and keep warm"
+   ],
+   "apathya": [
+    "Cold drinks, ice cream, curd, banana at night",
+    "Fried and heavy food",
+    "Cold exposure, bathing at night"
+   ],
+   "lifestyle": [
+    "Rest well",
+    "Yoga once better: Anulom Vilom, Bhramari"
+   ],
+   "caution": "Children under 1 year should not be given honey. Diabetics should avoid Sitopaladi with honey and sugar-based syrups.",
+   "doctor": "Fever above 101°F for more than 3 days, breathlessness, wheezing, or cough longer than 3 weeks."
+  },
+  {
+   "id": "fever",
+   "name": "Fever (Jwara)",
+   "keywords": [
+    "fever",
+    "temperature",
+    "body ache with fever",
+    "bukhar",
+    "bukhaar",
+    "jwar",
+    "jvar",
+    "viral fever",
+    "बुखार",
+    "ज्वर",
+    "बुख़ार",
+    "वायरल"
+   ],
+   "red_flags": "Fever above 103°F, fever with stiff neck, rash, bleeding, confusion, breathlessness, severe headache or vomiting, or fever more than 3 days needs a doctor (rule out dengue, malaria, typhoid).",
+   "about": "In Ayurveda, Jwara begins with Ama and weak Agni; light fasting and warm water are the first step.",
+   "ayurveda": [
+    "Sudarshan Churna / Ghan Vati (Sharangdhar Samhita)",
+    "Guduchi (Giloy)",
+    "Tulsi",
+    "Mahasudarshan Kadha"
+   ],
+   "home": [
+    "Warm water sipped through the day; or water boiled with dry ginger",
+    "Light food: rice kanji, moong dal soup",
+    "Lukewarm sponging if temperature is high",
+    "Tulsi-ginger-black pepper tea"
+   ],
+   "unani": [
+    "Joshanda",
+    "Sharbat-e-Unnab — contains sugar, not for diabetics"
+   ],
+   "tcm": [
+    "Rest, fluids; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Light, warm liquids and gruels",
+    "Plenty of fluids; ORS if sweating a lot",
+    "Complete rest"
+   ],
+   "apathya": [
+    "Heavy, oily, cold food",
+    "Curd, cold drinks",
+    "Bathing in cold water, exertion"
+   ],
+   "lifestyle": [
+    "Rest until fever settles",
+    "Paracetamol as per your doctor if needed"
+   ],
+   "caution": "In dengue season, avoid painkillers like ibuprofen or aspirin unless a doctor advises.",
+   "doctor": "Fever more than 3 days, above 103°F, or with any warning sign above. In diabetes or old age, see a doctor sooner."
+  },
+  {
+   "id": "insomnia",
+   "name": "Sleeplessness (Anidra)",
+   "keywords": [
+    "insomnia",
+    "cannot sleep",
+    "can't sleep",
+    "no sleep",
+    "sleepless",
+    "wake up at night",
+    "neend nahi",
+    "nind nahi",
+    "neend nahin",
+    "anidra",
+    "नींद नहीं",
+    "नींद न आना",
+    "अनिद्रा"
+   ],
+   "red_flags": "Sleeplessness with severe low mood, thoughts of self-harm, or loud snoring with choking at night needs a doctor.",
+   "about": "Anidra is mainly due to aggravated Vata (and Pitta) from stress, irregular routine, screens and late meals.",
+   "ayurveda": [
+    "Ashwagandha Churna with warm milk at night",
+    "Brahmi",
+    "Jatamansi",
+    "Tagara (Indian valerian)",
+    "Ksheerabala Taila for head massage"
+   ],
+   "home": [
+    "Warm milk with a pinch of nutmeg (jaiphal) at bedtime",
+    "Massage soles of feet and scalp with warm sesame or coconut oil",
+    "Dinner 2–3 hours before bed"
+   ],
+   "unani": [
+    "Roghan-e-Badam (almond oil) for head massage",
+    "Khamira Gaozaban — contains sugar, not for diabetics"
+   ],
+   "tcm": [
+    "Regular sleep schedule, calming routine; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Light early dinner, warm milk, ghee in moderation",
+    "Fixed sleep and wake time",
+    "Morning sunlight"
+   ],
+   "apathya": [
+    "Tea, coffee, cola after 3 pm",
+    "Mobile/TV in bed",
+    "Heavy late dinner, alcohol"
+   ],
+   "lifestyle": [
+    "Yoga: Shavasana, Yoga Nidra, Bhramari, Anulom Vilom before bed",
+    "No screens 1 hour before sleep"
+   ],
+   "caution": "Do not combine herbs with sleeping pills without your doctor. Jatamansi/Tagara can make you drowsy.",
+   "doctor": "Sleeplessness more than 3 weeks, daytime confusion, or depression."
+  },
+  {
+   "id": "migraine",
+   "name": "Migraine / one-sided headache (Ardhavabhedaka)",
+   "keywords": [
+    "migraine",
+    "headache",
+    "head pain",
+    "one sided headache",
+    "half head pain",
+    "sir dard",
+    "sirdard",
+    "sar dard",
+    "adhe sir",
+    "aadhe sir",
+    "ardhavabhedak",
+    "adhasisi",
+    "सिर दर्द",
+    "सिरदर्द",
+    "सर दर्द",
+    "आधे सिर",
+    "माइग्रेन",
+    "आधासीसी"
+   ],
+   "red_flags": "Sudden worst-ever headache, headache with fever and stiff neck, weakness, vision loss, confusion, or after a head injury is an emergency.",
+   "about": "Ardhavabhedaka is a Vata-Pitta disorder triggered by irregular meals, sun, stress, lack of sleep and suppressed urges.",
+   "ayurveda": [
+    "Pathyadi Kwath (Sharangdhar Samhita)",
+    "Anu Taila Nasya — 2 drops each nostril in the morning, under guidance",
+    "Brahmi",
+    "Shatavari, Amalaki for Pitta type"
+   ],
+   "home": [
+    "Rest in a dark, quiet room",
+    "Cool sandalwood or ginger paste on the forehead (whichever soothes)",
+    "Do not skip breakfast; eat on time"
+   ],
+   "unani": [
+    "Roghan-e-Kaddu or Roghan-e-Badam for head massage",
+    "Itrifal Ustukhuddus — under a Hakim"
+   ],
+   "tcm": [
+    "Regular sleep and meals; acupuncture through a licensed practitioner"
+   ],
+   "pathya": [
+    "Regular meals, enough water",
+    "Ghee in moderation, rice, moong dal, seasonal fruits",
+    "Adequate sleep"
+   ],
+   "apathya": [
+    "Skipping meals, fasting",
+    "Sun exposure, loud noise, strong smells",
+    "Excess tea/coffee, alcohol, aged cheese, chocolate (common triggers)"
+   ],
+   "lifestyle": [
+    "Keep a headache diary of triggers",
+    "Yoga: Shavasana, Bhramari, Sheetali pranayama"
+   ],
+   "caution": "Nasya should not be done during fever, cold or right after meals.",
+   "doctor": "Headaches more than 4 days a month, new headache after 50, or any warning sign above."
+  },
+  {
+   "id": "anxiety",
+   "name": "Anxiety / stress (Chittodvega)",
+   "keywords": [
+    "anxiety",
+    "anxious",
+    "panic",
+    "stress",
+    "nervous",
+    "worry",
+    "ghabrahat",
+    "ghabrahat",
+    "chinta",
+    "tension",
+    "bechaini",
+    "depression",
+    "udasi",
+    "घबराहट",
+    "चिंता",
+    "तनाव",
+    "बेचैनी",
+    "डिप्रेशन",
+    "उदासी",
+    "टेंशन"
+   ],
+   "red_flags": "Thoughts of self-harm, inability to function, or chest pain with breathlessness need help now (India Tele-MANAS 14416, or 112).",
+   "about": "Ayurveda sees anxiety as aggravated Vata affecting the mind (Manas), with reduced Sattva.",
+   "ayurveda": [
+    "Brahmi",
+    "Shankhpushpi",
+    "Ashwagandha",
+    "Jatamansi",
+    "Saraswatarishta (under guidance)"
+   ],
+   "home": [
+    "Warm oil head and foot massage (Abhyanga) before bath",
+    "Warm milk with a pinch of nutmeg at night",
+    "Talk regularly with someone you trust"
+   ],
+   "unani": [
+    "Khamira Gaozaban — contains sugar, not for diabetics",
+    "Arq-e-Gaozaban"
+   ],
+   "tcm": [
+    "Regular routine, tai chi, qigong; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Warm, regular meals, ghee in moderation, nuts",
+    "Fixed routine for sleep and meals",
+    "Morning sunlight and nature"
+   ],
+   "apathya": [
+    "Excess tea/coffee, energy drinks, alcohol",
+    "Late nights, endless news and phone scrolling",
+    "Skipping meals"
+   ],
+   "lifestyle": [
+    "Yoga: Anulom Vilom, Bhramari (10 rounds), Shavasana, meditation 10 minutes",
+    "Daily walk"
+   ],
+   "caution": "Do not stop prescribed anti-anxiety or antidepressant medicines suddenly.",
+   "doctor": "Anxiety that affects work, sleep or relationships for more than 2 weeks — a counsellor or psychiatrist can help a lot."
+  },
+  {
+   "id": "obesity",
+   "name": "Overweight / obesity (Sthaulya)",
+   "keywords": [
+    "obesity",
+    "overweight",
+    "weight loss",
+    "lose weight",
+    "reduce weight",
+    "belly fat",
+    "motapa",
+    "vajan kam",
+    "wazan kam",
+    "vazan badh",
+    "wazan badh",
+    "sthaulya",
+    "pet ki charbi",
+    "मोटापा",
+    "वजन कम",
+    "वज़न कम",
+    "वजन बढ़",
+    "पेट की चर्बी",
+    "स्थौल्य"
+   ],
+   "red_flags": "Rapid unexplained weight gain with swelling of legs, breathlessness or snoring with choking needs a doctor.",
+   "about": "Sthaulya is excess Meda (fat) and Kapha with sluggish metabolism, caused by heavy food, sweets, inactivity and day sleep.",
+   "ayurveda": [
+    "Triphala Guggulu",
+    "Medohar Guggulu",
+    "Triphala Churna with warm water at night",
+    "Lekhana herbs: Musta, Vacha, Haridra (Charaka Samhita, Sthaulya chikitsa)"
+   ],
+   "home": [
+    "Warm water through the day",
+    "Ginger or jeera water in the morning",
+    "Early light dinner, by 7–8 pm"
+   ],
+   "unani": [
+    "Safoof-e-Muhazzil — only under a Hakim",
+    "Arq-e-Zeera"
+   ],
+   "tcm": [
+    "Diet balance and exercise; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Barley, millets, moong dal, green vegetables, salads at lunch",
+    "Buttermilk (thin, spiced) at lunch",
+    "Portion control, chewing slowly"
+   ],
+   "apathya": [
+    "Sugar, sweets, bakery, fried snacks, soft drinks",
+    "Day sleep, sitting for long hours",
+    "Late heavy dinners, alcohol"
+   ],
+   "lifestyle": [
+    "Brisk walk 45 minutes daily, or as your body allows",
+    "Yoga: Surya Namaskar (as able), Kapalbhati gently, Bhujangasana",
+    "Aim to lose 0.5–1 kg per week, not faster"
+   ],
+   "caution": "Avoid crash diets and unknown 'fat-burner' products. Guggulu needs care with thyroid medicine and in pregnancy.",
+   "doctor": "BMI above 30, or weight with diabetes, BP, thyroid or joint problems."
+  },
+  {
+   "id": "hypothyroid",
+   "name": "Hypothyroidism (Galaganda / Agni-Kapha imbalance)",
+   "keywords": [
+    "thyroid",
+    "hypothyroid",
+    "hypothyroidism",
+    "tsh",
+    "thyroid problem",
+    "thyroid hai",
+    "galaganda",
+    "थायराइड",
+    "थाइरोइड",
+    "थायरॉइड"
+   ],
+   "red_flags": "Neck swelling that grows fast, difficulty swallowing or breathing, or extreme drowsiness and cold intolerance needs a doctor.",
+   "about": "Ayurveda relates hypothyroidism to low Agni with Kapha and Meda accumulation, causing tiredness, weight gain and dullness.",
+   "ayurveda": [
+    "Kanchanar Guggulu (Sharangdhar Samhita) — classical for neck swellings (Galaganda)",
+    "Trikatu (ginger, black pepper, long pepper) to support Agni",
+    "Punarnava for swelling"
+   ],
+   "home": [
+    "Warm, freshly cooked meals; ginger in food",
+    "Coriander seed water in the morning",
+    "Regular brisk walk"
+   ],
+   "unani": [
+    "Treatment only under a Hakim along with your thyroid medicine"
+   ],
+   "tcm": [
+    "Warm foods, regular exercise; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Iodised salt, moong dal, millets, vegetables",
+    "Warm water, light dinner"
+   ],
+   "apathya": [
+    "Heavy, cold, oily food, excess sweets",
+    "Day sleep",
+    "Raw cabbage/cauliflower in very large amounts"
+   ],
+   "lifestyle": [
+    "Yoga: Sarvangasana (only if no neck/BP problem), Matsyasana, Ujjayi pranayama",
+    "Daily exercise"
+   ],
+   "caution": "Never stop thyroxine tablets. Take thyroxine on an empty stomach and keep herbs at least 4 hours apart from it. Guggulu can affect thyroid tests.",
+   "doctor": "TSH above range, new neck swelling, or symptoms despite medicine."
+  },
+  {
+   "id": "eczema",
+   "name": "Eczema / itchy dry skin rashes (Vicharchika)",
+   "keywords": [
+    "eczema",
+    "itchy skin",
+    "itching",
+    "skin rash",
+    "dry patches",
+    "dermatitis",
+    "khujli",
+    "kharish",
+    "chakatte",
+    "daad",
+    "fungal",
+    "vicharchika",
+    "खुजली",
+    "खारिश",
+    "चकत्ते",
+    "दाद",
+    "एक्जिमा",
+    "फंगल"
+   ],
+   "red_flags": "Spreading redness with fever, pus, skin blisters over a large area, or rash after a new medicine needs a doctor promptly.",
+   "about": "Vicharchika is a type of Kshudra Kushtha caused by Kapha-Pitta imbalance with impure Rakta (blood).",
+   "ayurveda": [
+    "Mahamanjishthadi Kwath (Sharangdhar Samhita)",
+    "Khadirarishta (Bhaishajya Ratnavali)",
+    "Nimba (neem)",
+    "Manjishtha",
+    "Panchatikta Ghrita (under guidance)"
+   ],
+   "home": [
+    "Coconut oil on dry patches after bath",
+    "Neem leaf boiled water for washing (cooled)",
+    "Use mild soap; pat dry"
+   ],
+   "unani": [
+    "Unnab and Shahtra (Fumaria) decoction — under a Hakim",
+    "Roghan-e-Neem for external use"
+   ],
+   "tcm": [
+    "Cooling diet; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Bitter vegetables (karela, methi, neem flowers), moong dal, lauki",
+    "Plenty of water",
+    "Cotton clothes"
+   ],
+   "apathya": [
+    "Fish with milk, curd, excess salt and sour food",
+    "Fried and fermented food, excess sweets",
+    "Scratching, hot water baths, harsh soaps"
+   ],
+   "lifestyle": [
+    "Keep skin moisturised",
+    "Yoga: Sheetali pranayama, Anulom Vilom"
+   ],
+   "caution": "Fungal infections (ringworm/daad) look similar but need antifungal treatment — get it checked if the rash is ring-shaped or in skin folds.",
+   "doctor": "Rash not improving in 2 weeks, infected, or spreading."
+  },
+  {
+   "id": "acne",
+   "name": "Acne / pimples (Yuvanpidika)",
+   "keywords": [
+    "acne",
+    "pimples",
+    "pimple",
+    "breakouts",
+    "muhase",
+    "munhase",
+    "yuvanpidika",
+    "मुंहासे",
+    "मुँहासे",
+    "पिंपल",
+    "युवानपिडिका"
+   ],
+   "red_flags": "Painful deep cysts leaving scars, or acne with irregular periods and excess facial hair (possible PCOS) needs a doctor.",
+   "about": "Yuvanpidika is caused by Kapha, Vata and Rakta imbalance, often with excess Pitta from oily, spicy food and hormones.",
+   "ayurveda": [
+    "Manjishtha",
+    "Nimba (neem)",
+    "Haridra (turmeric)",
+    "Kumkumadi Taila at night, small amount (for marks)",
+    "Aragvadhadi Kashaya (under guidance)"
+   ],
+   "home": [
+    "Face pack: multani mitti or masoor dal powder with rose water",
+    "Wash face twice a day with mild cleanser",
+    "Change pillow cover often"
+   ],
+   "unani": [
+    "Unnab, Shahtra — under a Hakim",
+    "Rose water toner"
+   ],
+   "tcm": [
+    "Cooling diet; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Fresh fruits, vegetables, plenty of water",
+    "Bitter and astringent foods: neem, karela, amla"
+   ],
+   "apathya": [
+    "Fried, oily and spicy food, chocolate, excess dairy",
+    "Squeezing pimples",
+    "Heavy oily cosmetics, sleeping with makeup"
+   ],
+   "lifestyle": [
+    "Sleep 7–8 hours",
+    "Yoga: Sarvangasana (if no neck/BP problem), Anulom Vilom"
+   ],
+   "caution": "Do a patch test before any face pack. Do not apply raw lemon or toothpaste.",
+   "doctor": "Cystic acne, scarring, or acne with period problems."
+  },
+  {
+   "id": "hair_fall",
+   "name": "Hair fall (Khalitya)",
+   "keywords": [
+    "hair fall",
+    "hair loss",
+    "hairfall",
+    "baldness",
+    "thinning hair",
+    "dandruff",
+    "baal jhad",
+    "bal jhad",
+    "baal gir",
+    "ganjapan",
+    "khalitya",
+    "rusi",
+    "बाल झड़",
+    "बाल गिर",
+    "गंजापन",
+    "रूसी",
+    "डैंड्रफ"
+   ],
+   "red_flags": "Sudden patchy hair loss, hair loss with weight loss, or after a high fever needs a doctor (check thyroid, iron, vitamin D, B12).",
+   "about": "Khalitya is caused by aggravated Pitta with Vata in the scalp; stress, poor nutrition, thyroid and iron deficiency are common causes.",
+   "ayurveda": [
+    "Bhringaraj",
+    "Amalaki (amla)",
+    "Neelibhringadi Taila for scalp massage",
+    "Brahmi"
+   ],
+   "home": [
+    "Warm coconut or Bhringraj oil massage 2–3 times a week",
+    "Amla daily (fresh or powder)",
+    "Methi seed paste on scalp for dandruff, wash after 30 minutes"
+   ],
+   "unani": [
+    "Roghan-e-Amla",
+    "Roghan-e-Badam"
+   ],
+   "tcm": [
+    "Balanced diet and sleep; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Protein: dal, sprouts, paneer, nuts, seeds",
+    "Iron-rich foods: green leafy vegetables, beetroot, dates (not for diabetics)",
+    "Amla, curry leaves"
+   ],
+   "apathya": [
+    "Very hot water on the head, harsh shampoos, frequent hair colouring",
+    "Stress, late nights",
+    "Crash dieting, excess junk food"
+   ],
+   "lifestyle": [
+    "Yoga: Adho Mukha Svanasana, Balasana, Anulom Vilom",
+    "Sleep 7–8 hours"
+   ],
+   "caution": "Check thyroid, iron and vitamin levels if hair fall continues; herbs work slowly (2–3 months).",
+   "doctor": "Patchy bald spots, heavy loss for more than 2 months, or scalp redness and scaling."
+  },
+  {
+   "id": "piles",
+   "name": "Piles / haemorrhoids (Arsha)",
+   "keywords": [
+    "piles",
+    "haemorrhoids",
+    "hemorrhoids",
+    "bleeding from anus",
+    "fissure",
+    "bawasir",
+    "bavasir",
+    "arsha",
+    "masse",
+    "बवासीर",
+    "पाइल्स",
+    "अर्श",
+    "मस्से",
+    "फिशर"
+   ],
+   "red_flags": "Heavy bleeding, dizziness, black stools, severe pain with a hard lump, or bleeding after 45 needs a doctor (rule out other causes).",
+   "about": "Arsha arises from weak Agni and constipation with Vata aggravation; bleeding piles involve Pitta and Rakta.",
+   "ayurveda": [
+    "Abhayarishta (Bhaishajya Ratnavali, Arsha chikitsa)",
+    "Triphala Churna at night",
+    "Arshoghni Vati (under guidance)",
+    "Kasisadi Taila for local application (Bhaishajya Ratnavali)"
+   ],
+   "home": [
+    "Sitz bath: sit in lukewarm water 10–15 minutes, 2 times a day",
+    "Isabgol husk with water at night",
+    "Buttermilk with roasted jeera at lunch"
+   ],
+   "unani": [
+    "Itrifal Muqil — under a Hakim",
+    "Isabgol husk"
+   ],
+   "tcm": [
+    "High-fibre diet; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Fibre-rich food, green vegetables, papaya, buttermilk",
+    "8–10 glasses of water",
+    "Radish (mooli) and suran (elephant foot yam) cooked"
+   ],
+   "apathya": [
+    "Spicy, fried food, red chilli, non-veg in excess",
+    "Straining, sitting long on the toilet",
+    "Long sitting, constipation"
+   ],
+   "lifestyle": [
+    "Do not strain; use a footstool under feet in the toilet",
+    "Yoga: Pavanamuktasana, Malasana, Ashwini mudra"
+   ],
+   "caution": "Bleeding from the rectum should be checked by a doctor at least once.",
+   "doctor": "Bleeding, pain not improving in 1 week, or a lump that does not go back."
+  },
+  {
+   "id": "asthma",
+   "name": "Asthma / wheezing (Tamaka Shwasa)",
+   "keywords": [
+    "asthma",
+    "wheezing",
+    "breathlessness",
+    "shortness of breath",
+    "breathing problem",
+    "sans phool",
+    "saans phool",
+    "saans lene me",
+    "tamak shwas",
+    "shwas",
+    "दमा",
+    "अस्थमा",
+    "सांस फूल",
+    "साँस फूल",
+    "सांस लेने में",
+    "श्वास"
+   ],
+   "red_flags": "Severe breathlessness, unable to speak in full sentences, blue lips, or no relief from inhaler is an emergency — go to a hospital now.",
+   "about": "Tamaka Shwasa is a Kapha-Vata disorder of the airways, triggered by cold, dust, smoke and heavy evening meals.",
+   "ayurveda": [
+    "Vasa (Adusa)",
+    "Kantakari",
+    "Haridrakhanda — contains sugar, not for diabetics",
+    "Sitopaladi Churna — contains sugar",
+    "Pushkarmool (under guidance)"
+   ],
+   "home": [
+    "Steam inhalation",
+    "Warm water; ginger-tulsi tea",
+    "Light dinner before sunset"
+   ],
+   "unani": [
+    "Joshanda",
+    "Laooq Sapistan — contains sugar, under a Hakim"
+   ],
+   "tcm": [
+    "Avoid cold foods; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Warm, light food, moong dal, old rice, garlic, ginger",
+    "Warm water"
+   ],
+   "apathya": [
+    "Cold drinks, ice cream, curd, banana at night",
+    "Dust, smoke, incense, perfumes",
+    "Heavy late dinners"
+   ],
+   "lifestyle": [
+    "Yoga when well: Anulom Vilom, Bhramari, Ujjayi; avoid forceful Kapalbhati during an attack",
+    "Keep your inhaler with you always"
+   ],
+   "caution": "Never stop your inhaler or prescribed medicines; herbs are only supportive.",
+   "doctor": "Attacks more than twice a week, night waking, or using the reliever inhaler often."
+  },
+  {
+   "id": "anemia",
+   "name": "Anaemia / low haemoglobin (Pandu)",
+   "keywords": [
+    "anemia",
+    "anaemia",
+    "low hemoglobin",
+    "low haemoglobin",
+    "hemoglobin",
+    "haemoglobin",
+    "iron deficiency",
+    "khoon ki kami",
+    "khun ki kami",
+    "hb kam",
+    "pandu",
+    "खून की कमी",
+    "हीमोग्लोबिन",
+    "एनीमिया",
+    "पांडु"
+   ],
+   "red_flags": "Haemoglobin below 7, breathlessness at rest, chest pain, fainting, or black stools/heavy periods needs a doctor promptly.",
+   "about": "Pandu is caused by weak Agni and poor nutrition with Pitta imbalance; blood loss and worms are common causes.",
+   "ayurveda": [
+    "Punarnava Mandur",
+    "Lohasava (under guidance)",
+    "Draksha (raisins) — not for diabetics",
+    "Amalaki for better iron absorption"
+   ],
+   "home": [
+    "Soaked black raisins or dates (diabetics avoid)",
+    "Beetroot, pomegranate, amla",
+    "Cook in an iron kadhai"
+   ],
+   "unani": [
+    "Sharbat-e-Faulad — contains sugar, under a Hakim"
+   ],
+   "tcm": [
+    "Nourishing foods; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Green leafy vegetables, sprouts, jaggery-free til (sesame), dal",
+    "Vitamin C foods with meals: amla, lemon, guava",
+    "Eggs/meat if you eat them"
+   ],
+   "apathya": [
+    "Tea or coffee with meals (blocks iron)",
+    "Junk food",
+    "Excess sour and spicy food"
+   ],
+   "lifestyle": [
+    "Gentle exercise; rest if tired",
+    "Deworming as advised by your doctor"
+   ],
+   "caution": "Find the cause of anaemia (blood loss, piles, heavy periods, kidney disease). Iron/mandur preparations can cause constipation and dark stools.",
+   "doctor": "Haemoglobin below 10, or any warning sign above."
+  },
+  {
+   "id": "uti",
+   "name": "Burning urination / UTI (Mutrakrichha)",
+   "keywords": [
+    "burning urination",
+    "uti",
+    "urine infection",
+    "frequent urination",
+    "painful urination",
+    "peshab me jalan",
+    "pesab me jalan",
+    "peshab bar bar",
+    "baar baar peshab",
+    "mutrakrichha",
+    "urine burning",
+    "पेशाब में जलन",
+    "बार बार पेशाब",
+    "बार-बार पेशाब",
+    "मूत्रकृच्छ",
+    "यूरिन इन्फेक्शन"
+   ],
+   "red_flags": "Fever with chills, back/flank pain, vomiting, blood in urine, or symptoms in pregnancy, diabetes or men need a doctor promptly (kidney infection risk).",
+   "about": "Mutrakrichha is mainly a Pitta disorder of the urinary tract, worsened by low water intake, heat and holding urine.",
+   "ayurveda": [
+    "Chandraprabha Vati (Sharangdhar Samhita)",
+    "Gokshura",
+    "Punarnava",
+    "Chandanasava (under guidance)"
+   ],
+   "home": [
+    "2.5–3 litres of water a day unless restricted",
+    "Coconut water, barley water",
+    "Coriander seed water (soaked overnight)"
+   ],
+   "unani": [
+    "Sharbat-e-Bazoori — contains sugar",
+    "Tukhm-e-Khiyarain (cucumber seeds) — under a Hakim"
+   ],
+   "tcm": [
+    "Fluids, cooling foods; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Plenty of water, coconut water, barley water, cucumber, lauki",
+    "Light, cooling food"
+   ],
+   "apathya": [
+    "Holding urine, spicy food, alcohol, excess tea/coffee",
+    "Very hot environments, dehydration"
+   ],
+   "lifestyle": [
+    "Do not hold urine; maintain hygiene",
+    "Cotton undergarments"
+   ],
+   "caution": "A true urinary infection often needs antibiotics — get a urine test, especially if diabetic.",
+   "doctor": "Symptoms beyond 2 days, any warning sign, or repeated infections."
+  },
+  {
+   "id": "kidney_stone",
+   "name": "Kidney stone (Ashmari)",
+   "keywords": [
+    "kidney stone",
+    "kidney stones",
+    "renal stone",
+    "stone in kidney",
+    "pathri",
+    "pathari",
+    "patthari",
+    "pathri hai",
+    "ashmari",
+    "gurde ki pathri",
+    "पथरी",
+    "गुर्दे की पथरी",
+    "किडनी स्टोन",
+    "अश्मरी"
+   ],
+   "red_flags": "Severe pain with fever or chills, vomiting, no urine, or blood in urine needs a hospital promptly.",
+   "about": "Ashmari forms from Kapha-dominant tridosha imbalance with low water intake; small stones (under about 5–6 mm) often pass with fluids.",
+   "ayurveda": [
+    "Varunadi Kwath",
+    "Pashanbhed",
+    "Gokshura",
+    "Kulattha (horse gram) soup (Charaka Samhita mentions Kulattha for Ashmari)",
+    "Chandraprabha Vati (under guidance)"
+   ],
+   "home": [
+    "3 litres of water a day to make pale urine",
+    "Horse gram (kulthi) soup",
+    "Lemon water (citrate helps prevent stones)"
+   ],
+   "unani": [
+    "Sang-e-Yahood Bhasma — under a Hakim only",
+    "Kulthi water"
+   ],
+   "tcm": [
+    "Fluids; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Plenty of fluids, coconut water, barley water",
+    "Lemon, horse gram, lauki"
+   ],
+   "apathya": [
+    "Low water intake",
+    "Excess salt, red meat, packaged food",
+    "Spinach, tomato seeds, cashews and chocolate in excess (oxalate stones)"
+   ],
+   "lifestyle": [
+    "Stay active; skipping/jumping only if your doctor agrees"
+   ],
+   "caution": "A 6 mm stone may pass, but larger stones or blockage need a urologist. Get an ultrasound to follow up.",
+   "doctor": "Stone above 6 mm, pain not controlled, fever, or no passage in 4 weeks."
+  },
+  {
+   "id": "fatty_liver",
+   "name": "Fatty liver (Yakrit Vikara)",
+   "keywords": [
+    "fatty liver",
+    "liver fat",
+    "nafld",
+    "liver problem",
+    "sgpt",
+    "fatty liver hai",
+    "jigar",
+    "yakrit",
+    "liver enzymes",
+    "enlarged liver",
+    "फैटी लिवर",
+    "लिवर",
+    "जिगर",
+    "यकृत"
+   ],
+   "red_flags": "Yellow eyes/skin, swelling of abdomen or legs, vomiting blood, black stools or confusion needs a doctor immediately.",
+   "about": "Ayurveda sees fatty liver as Kapha-Meda accumulation with disturbed Pitta in the Yakrit (liver), from heavy food, sweets, alcohol and inactivity.",
+   "ayurveda": [
+    "Bhumyamalaki (Bhui Amla)",
+    "Kutki (Katuka)",
+    "Punarnava",
+    "Guduchi (Giloy)",
+    "Triphala"
+   ],
+   "home": [
+    "Warm water, lemon water in the morning",
+    "Papaya, lauki, bitter vegetables",
+    "Early light dinner"
+   ],
+   "unani": [
+    "Kasni (chicory) — under a Hakim",
+    "Arq-e-Makoh"
+   ],
+   "tcm": [
+    "Lighter diet, exercise; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Whole grains, millets, vegetables, moong dal, fruits (in moderation if diabetic)",
+    "Weight loss of 7–10% over months"
+   ],
+   "apathya": [
+    "Alcohol completely",
+    "Sugar, soft drinks, fried food, maida, red meat",
+    "Day sleep, inactivity"
+   ],
+   "lifestyle": [
+    "Brisk walk 30–45 minutes daily",
+    "Yoga: Bhujangasana, Dhanurasana (as able), Kapalbhati gently"
+   ],
+   "caution": "Avoid metal-based Rasa preparations and unknown 'liver detox' products. Tell your doctor about all herbs.",
+   "doctor": "Raised liver enzymes, any warning sign, or diabetes with fatty liver — get regular check-ups."
+  },
+  {
+   "id": "neuropathy",
+   "name": "Numbness and tingling (diabetic neuropathy / Vata vyadhi)",
+   "keywords": [
+    "numbness",
+    "tingling",
+    "neuropathy",
+    "burning feet",
+    "pins and needles",
+    "sunn",
+    "sun pad",
+    "jhanjhanahat",
+    "jhunjhuni",
+    "pair sunn",
+    "haath sunn",
+    "सुन्न",
+    "झनझनाहट",
+    "झुनझुनी",
+    "पैर सुन्न",
+    "हाथ सुन्न"
+   ],
+   "red_flags": "Sudden numbness of one side of the body or face, weakness, or slurred speech = possible STROKE, go to hospital now. Numb feet with a wound need a doctor today.",
+   "about": "Ayurveda treats this as a Vata disorder (Vata vyadhi), often due to long-standing high sugar (Prameha upadrava) affecting the nerves.",
+   "ayurveda": [
+    "Ashwagandha",
+    "Bala (Sida cordifolia)",
+    "Mahanarayan Taila or Ksheerabala Taila for gentle massage (not on wounds)",
+    "Dashmool"
+   ],
+   "home": [
+    "Gentle warm (not hot) oil massage of legs; check temperature with your elbow first",
+    "Daily foot check for cuts",
+    "Vitamin B12 levels check"
+   ],
+   "unani": [
+    "Roghan-e-Malkangani for massage — under a Hakim"
+   ],
+   "tcm": [
+    "Acupuncture through a licensed practitioner"
+   ],
+   "pathya": [
+    "Strict sugar control",
+    "Warm, nourishing food with a little ghee, moong dal, sesame",
+    "Vitamin B12 foods: milk, curd (daytime), eggs if you eat them"
+   ],
+   "apathya": [
+    "Hot water bottles or heating pads on numb skin (burn risk)",
+    "Walking barefoot, tight shoes",
+    "Alcohol, smoking, sugar"
+   ],
+   "lifestyle": [
+    "Gentle exercises for hands and feet",
+    "Yoga: Sukshma Vyayama, Anulom Vilom"
+   ],
+   "caution": "Numb skin cannot feel heat — burns and wounds happen easily. Check B12 if you take metformin.",
+   "doctor": "Numbness spreading, weakness, wounds, or balance problems."
+  },
+  {
+   "id": "back_pain",
+   "name": "Lower back pain (Kati Shoola)",
+   "keywords": [
+    "back pain",
+    "lower back pain",
+    "backache",
+    "lumbar pain",
+    "sciatica",
+    "kamar dard",
+    "kamar me dard",
+    "peeth dard",
+    "kati shool",
+    "katishool",
+    "कमर दर्द",
+    "कमर में दर्द",
+    "पीठ दर्द",
+    "साइटिका",
+    "कटिशूल"
+   ],
+   "red_flags": "Back pain with leg weakness, loss of bladder/bowel control, numbness in the groin, fever, weight loss or after a fall needs a doctor urgently.",
+   "about": "Kati Shoola is mostly a Vata disorder from poor posture, lifting, cold, weak core and degeneration.",
+   "ayurveda": [
+    "Yogaraj Guggulu (Sharangdhar Samhita)",
+    "Dashmool Kwath",
+    "Mahanarayan Taila massage",
+    "Erandmool (castor root) based preparations under guidance"
+   ],
+   "home": [
+    "Warm oil massage followed by hot fomentation",
+    "Firm mattress, sleep on the side with a pillow between knees",
+    "Dry ginger (saunth) in warm water"
+   ],
+   "unani": [
+    "Roghan-e-Suranjan massage",
+    "Majoon Suranjan — under a Hakim"
+   ],
+   "tcm": [
+    "Warmth, acupuncture through a licensed practitioner"
+   ],
+   "pathya": [
+    "Warm, cooked food with a little ghee",
+    "Sesame, moong dal, green vegetables"
+   ],
+   "apathya": [
+    "Lifting heavy weights, bending suddenly",
+    "Cold and dry food, cold exposure",
+    "Long sitting without breaks"
+   ],
+   "lifestyle": [
+    "Yoga once acute pain settles: Makarasana, Bhujangasana, Setu Bandhasana, Marjariasana",
+    "Walk every 30–45 minutes if you sit long"
+   ],
+   "caution": "Avoid forward-bending poses if pain goes down the leg (sciatica) until a doctor checks you.",
+   "doctor": "Pain beyond 6 weeks, pain going down the leg with numbness, or any warning sign."
+  },
+  {
+   "id": "indigestion",
+   "name": "Indigestion and bloating (Agnimandya / Ajirna)",
+   "keywords": [
+    "indigestion",
+    "bloating",
+    "bloated",
+    "flatulence",
+    "heavy after meals",
+    "poor digestion",
+    "gas banti",
+    "pet phoolna",
+    "pet bhari",
+    "apach",
+    "badhazmi",
+    "agnimandya",
+    "ajirna",
+    "gas problem",
+    "gas trouble",
+    "loss of appetite",
+    "अपच",
+    "गैस",
+    "पेट फूल",
+    "पेट भारी",
+    "बदहजमी",
+    "अग्निमांद्य",
+    "अजीर्ण"
+   ],
+   "red_flags": "Severe pain, vomiting, weight loss, blood in stool/vomit, or difficulty swallowing needs a doctor.",
+   "about": "Agnimandya is weak digestive fire, leading to Ama, gas and heaviness; caused by overeating, eating before the last meal is digested, and irregular timing.",
+   "ayurveda": [
+    "Hingvashtak Churna with the first bites of a meal (Ashtanga Hridaya)",
+    "Trikatu",
+    "Chitrakadi Vati",
+    "Panchakola"
+   ],
+   "home": [
+    "A thin slice of fresh ginger with a pinch of rock salt 15 minutes before meals",
+    "Ajwain + jeera + saunf water after meals",
+    "Thin buttermilk with roasted jeera at lunch"
+   ],
+   "unani": [
+    "Jawarish Kamuni — contains sugar, under a Hakim",
+    "Arq-e-Ajwain"
+   ],
+   "tcm": [
+    "Warm, cooked food, eat slowly; herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Warm, light, freshly cooked food; moong dal khichdi",
+    "Eat only when hungry, half stomach food, quarter water, quarter empty",
+    "Ginger, jeera, ajwain, hing in cooking"
+   ],
+   "apathya": [
+    "Overeating, frequent snacking",
+    "Cold drinks with meals, heavy fried food, rajma/chole at night",
+    "Sleeping right after meals"
+   ],
+   "lifestyle": [
+    "Walk 100 steps after meals",
+    "Yoga: Vajrasana after meals, Pavanamuktasana, Agnisar kriya (empty stomach, under guidance)"
+   ],
+   "caution": "Hing and Trikatu are hot — use less if you have acidity or ulcers.",
+   "doctor": "Symptoms beyond 3 weeks, age above 45 with new symptoms, or any warning sign."
+  },
+  {
+   "id": "pcos",
+   "name": "PCOS / irregular periods (Artava Kshaya / Kapha-Vata imbalance)",
+   "keywords": [
+    "pcos",
+    "pcod",
+    "irregular periods",
+    "missed periods",
+    "polycystic",
+    "period problem",
+    "masik dharma",
+    "periods nahi",
+    "period late",
+    "पीसीओएस",
+    "पीसीओडी",
+    "अनियमित पीरियड",
+    "मासिक धर्म",
+    "पीरियड नहीं",
+    "पीरियड्स"
+   ],
+   "red_flags": "Very heavy bleeding, severe pelvic pain, fainting, or a missed period with possible pregnancy needs a doctor.",
+   "about": "Ayurveda sees PCOS as Kapha and Meda blocking the channels (Artavavaha srotas) with Vata imbalance, linked to weight, insulin resistance and stress.",
+   "ayurveda": [
+    "Kanchanar Guggulu",
+    "Shatavari",
+    "Ashoka (for heavy bleeding)",
+    "Triphala",
+    "Varunadi Kwath (under guidance)"
+   ],
+   "home": [
+    "Cinnamon (a small pinch) or methi seeds in diet for insulin balance",
+    "Regular sleep and meal timing",
+    "Spearmint tea"
+   ],
+   "unani": [
+    "Treatment under a Hakim"
+   ],
+   "tcm": [
+    "Regular routine; acupuncture and herbs only through a licensed practitioner"
+   ],
+   "pathya": [
+    "Low-glycaemic food: millets, barley, dal, vegetables",
+    "Protein at each meal, nuts and seeds",
+    "Regular exercise"
+   ],
+   "apathya": [
+    "Sugar, bakery, soft drinks, fried food",
+    "Day sleep, inactivity",
+    "Very late nights"
+   ],
+   "lifestyle": [
+    "Exercise 30–45 minutes, 5 days a week",
+    "Yoga: Baddha Konasana, Bhujangasana, Surya Namaskar, Anulom Vilom",
+    "Even 5–10% weight loss helps restore periods"
+   ],
+   "caution": "Do not take herbs if you may be pregnant or are trying to conceive without a doctor's guidance.",
+   "doctor": "No period for 3 months, trying to conceive, or excess hair growth and acne."
+  }
+ ]
+}

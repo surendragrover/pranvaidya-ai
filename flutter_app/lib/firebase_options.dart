@@ -14,7 +14,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDA7FKrdKPS4hTpZVGlNJuAjTcmGykWwXc',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY'),
     appId: '1:379526029905:web:1a7d52c8b186a216044e70',
     messagingSenderId: '379526029905',
     projectId: 'pranvaidya-86e78',
@@ -23,7 +23,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDA7FKrdKPS4hTpZVGlNJuAjTcmGykWwXc',
+    apiKey: String.fromEnvironment('FIREBASE_API_KEY'),
     appId: '1:379526029905:android:bac606e29c261199044e70',
     messagingSenderId: '379526029905',
     projectId: 'pranvaidya-86e78',

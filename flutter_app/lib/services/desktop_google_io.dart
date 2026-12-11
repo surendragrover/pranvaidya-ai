@@ -11,7 +11,7 @@ import 'package:http/http.dart' as http;
 /// app on a local loopback port. The app then signs in to Firebase with the
 /// Identity Toolkit REST API, which also verifies the token.
 class DesktopGoogle {
-  static const _apiKey = 'AIzaSyDA7FKrdKPS4hTpZVGlNJuAjTcmGykWwXc';
+  static const _apiKey = String.fromEnvironment('FIREBASE_API_KEY');
   static const _loginPage = 'https://pranvaidya.com/web/desktop-login.html';
 
   static String _rand(int n) {

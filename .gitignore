@@ -9,3 +9,6 @@ venv/
 *.safetensors
 *.bin
 *.log
+
+flutter_app/build/
+**/build/

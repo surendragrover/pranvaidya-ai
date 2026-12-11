@@ -36,7 +36,7 @@
   const valid = /^[0-9]{2,5}$/.test(port) && /^[A-Za-z0-9._~-]{8,64}$/.test(state);
   if (!valid) { msg.className = 'err'; msg.textContent = 'Please open this page from the PranVaidya app.'; document.getElementById('go').disabled = true; }
   firebase.initializeApp({
-    apiKey: "AIzaSyDA7FKrdKPS4hTpZVGlNJuAjTcmGykWwXc",
+    apiKey: "YOUR_FIREBASE_API_KEY",
     authDomain: "pranvaidya-86e78.firebaseapp.com",
     projectId: "pranvaidya-86e78",
     appId: "1:379526029905:web:1a7d52c8b186a216044e70"

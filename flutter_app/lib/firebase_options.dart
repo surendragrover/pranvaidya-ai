@@ -18,7 +18,7 @@ class DefaultFirebaseOptions {
     appId: '1:379526029905:web:1a7d52c8b186a216044e70',
     messagingSenderId: '379526029905',
     projectId: 'pranvaidya-86e78',
-    authDomain: 'pranvaidya-86e78.firebaseapp.com',
+    authDomain: 'pranvaidya.com',
     storageBucket: 'pranvaidya-86e78.firebasestorage.app',
   );
 
@@ -27,7 +27,7 @@ class DefaultFirebaseOptions {
     appId: '1:379526029905:android:bac606e29c261199044e70',
     messagingSenderId: '379526029905',
     projectId: 'pranvaidya-86e78',
-    authDomain: 'pranvaidya-86e78.firebaseapp.com',
+    authDomain: 'pranvaidya.com',
     storageBucket: 'pranvaidya-86e78.firebasestorage.app',
   );
 }

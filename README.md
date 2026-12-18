@@ -16,5 +16,5 @@
 ## 📁 Repository Structure
 - `backend/modal_vaidya.py` — Serverless T4 GPU inference server & clinical post-processing pipeline
 - `backend/dynamic_test.py` — Multilingual clinical test suite
-- `web/` — Standalone responsive web client (`index.html`, `api.php`, `logo.jpeg`)
+- `web/` — Standalone responsive web client (`index.html`, `api.php`, `logo.png)
 - `docs/` — Architecture & competitive analysis documentation

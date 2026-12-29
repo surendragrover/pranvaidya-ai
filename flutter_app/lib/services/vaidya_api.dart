@@ -40,7 +40,7 @@ class VaidyaApi {
       'language': language,
       'tradition': tradition,
       'prakriti': prakriti,
-      'max_tokens': 550,
+      'max_tokens': 720,
       'history': history.length > 4 ? history.sublist(history.length - 4) : history,
     });
 
